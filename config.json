@@ -1,7 +1,7 @@
 {
   "group": "IKA GROUP",
-  "appVersion": "2026.12.002",
-  "updatedAt": "04 Des 2026",
+  "appVersion": "2026.12.003",
+  "updatedAt": "04 Des 2026, 10.42",
   "urls": {
     "IKA": "https://andriantombg.github.io/IKASOMOBILE/",
     "ICM": "https://andriantombg.github.io/ICMSOMOBILE/",
@@ -28,6 +28,14 @@
       "role": "staff",
       "access": [
         "ICM",
+        "IKA"
+      ]
+    },
+    {
+      "username": "ESTI",
+      "password": "123",
+      "role": "staff",
+      "access": [
         "IKA"
       ]
     }
