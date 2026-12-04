@@ -1,4 +1,4 @@
-const CACHE_NAME = "ikagroup-so-cache-2026.12.004";
+const CACHE_NAME = "ikagroup-so-cache-2026.12.006";
 const CORE_ASSETS = [
   "./",
   "./index.html",
