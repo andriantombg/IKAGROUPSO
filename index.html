@@ -55,121 +55,305 @@
     }
 
     /* =========================================================================
-       LOGIN GATE OVERLAY (WAJIB LOGIN SEBELUM PORTAL MUNCUL)
+       SHARED ANIMATIONS & AMBIENT DECORATIONS (PORTAL & LOGIN)
+       ========================================================================= */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(32px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 170px; height: 170px; background: #38bdf8; top: -40px; right: -30px; }
+    .orb-2 { width: 140px; height: 140px; background: #818cf8; bottom: -35px; left: -25px; animation-delay: -3.5s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-14px, 12px) scale(1.12); }
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      position: relative;
+      display: inline-block;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #34d399;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .svg-float-box { animation: boxHover 3.4s ease-in-out infinite; transform-origin: center; }
+    @keyframes boxHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .svg-laser-beam { animation: laserSweep 2.4s ease-in-out infinite; }
+    @keyframes laserSweep {
+      0%, 100% { transform: translateY(-7px); opacity: 0.75; }
+      50% { transform: translateY(9px); opacity: 1; }
+    }
+
+    .svg-check-badge { animation: badgePop 2.4s ease-in-out infinite; transform-origin: 126px 36px; }
+    @keyframes badgePop {
+      0%, 35%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .svg-signal-wave { animation: waveFade 2s ease-out infinite; transform-origin: 112px 54px; }
+    @keyframes waveFade {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* =========================================================================
+       1. LOGIN SCREEN — MOBILE APP HERO + FLOATING CARD
        ========================================================================= */
     #login-screen {
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+      background: radial-gradient(circle at top, #dbeafe 0%, #cbd5e1 100%);
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
       overflow-y: auto;
     }
     #login-screen.hidden { display: none; }
 
-    .login-card {
+    .login-shell {
       width: 100%;
-      max-width: 400px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(16px);
-      border-radius: 28px;
-      padding: 28px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      animation: cardSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
     }
 
-    .login-brand {
+    .login-hero {
+      position: relative;
+      background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+      color: #fff;
+      padding: calc(22px + env(safe-area-inset-top)) 22px 58px;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      overflow: hidden;
       text-align: center;
-      margin-bottom: 22px;
     }
-    .login-logo-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #0b1120, #2563eb);
-      margin: 0 auto 12px;
+
+    .login-status-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #e0f2fe;
+      margin-bottom: 16px;
+    }
+
+    .login-scene-box {
+      position: relative;
+      z-index: 2;
+      width: 176px;
+      height: 146px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
-    }
-    .login-brand .eyebrow {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--blue-600);
-      text-transform: uppercase;
-    }
-    .login-brand h2 {
-      font-size: 1.38rem;
-      font-weight: 900;
-      color: var(--navy-900);
-      margin-top: 2px;
-    }
-    .login-brand p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 14px 28px rgba(11, 17, 32, 0.4);
     }
 
-    .form-group {
-      margin-bottom: 14px;
+    .login-hero-titles { position: relative; z-index: 2; }
+    .login-hero-titles .brand-eyebrow { margin-bottom: 6px; }
+    .login-hero-titles h1 {
+      font-size: 1.68rem;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      background: linear-gradient(to right, #ffffff, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
     }
+    .login-hero-titles p { font-size: 0.8rem; color: #cbd5e1; }
+
+    .login-form-wrap {
+      padding: 0 18px 28px;
+      margin-top: -36px;
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 24px 22px 22px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+      animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .login-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .login-card-header span { font-size: 0.84rem; font-weight: 800; color: var(--navy-900); }
+
+    .secure-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--emerald-600);
+      background: var(--emerald-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .form-group { margin-bottom: 15px; }
     .form-group label {
       display: block;
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      padding-left: 2px;
     }
+
+    .input-with-icon { position: relative; display: flex; align-items: center; }
+    .input-icon-left {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
     .form-control {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 42px 13px 42px;
       border: 1.5px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-main);
       background: #f8fafc;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: all 0.2s ease;
     }
     .form-control:focus {
       border-color: var(--blue-600);
-      background: #fff;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
     }
+    .input-with-icon:focus-within .input-icon-left { color: var(--blue-600); }
+
+    .btn-eye-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    .btn-eye-toggle:hover { color: var(--navy-900); background: #f1f5f9; }
 
     .btn-login-submit {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
+      letter-spacing: 0.2px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-      margin-top: 4px;
-      transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+      margin-top: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
     .btn-login-submit:active { transform: scale(0.98); }
 
     .login-hint {
       margin-top: 16px;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 9px;
       font-size: 0.72rem;
       color: var(--text-muted);
-      background: #f1f5f9;
-      padding: 8px 10px;
-      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.4;
+    }
+
+    .login-footer-copy {
+      text-align: center;
+      margin-top: auto;
+      padding-top: 18px;
+      font-size: 0.72rem;
+      color: #94a3b8;
     }
 
     /* =========================================================================
-       HERO HEADER (DESAIN PILIHAN USER)
+       2. PORTAL HERO HEADER
        ========================================================================= */
     .hero-header {
       position: relative;
@@ -180,31 +364,6 @@
       border-bottom-right-radius: 32px;
       overflow: hidden;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(30px);
-      opacity: 0.45;
-      pointer-events: none;
-      animation: floatOrb 7s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 160px; height: 160px; background: #38bdf8; top: -40px; right: -30px; }
-    .orb-2 { width: 130px; height: 130px; background: #818cf8; bottom: -35px; left: -25px; animation-delay: -3.5s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-14px, 12px) scale(1.12); }
-    }
-
-    .hero-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 16px 16px;
-      opacity: 0.35;
-      pointer-events: none;
     }
 
     .top-bar {
@@ -232,32 +391,7 @@
       color: #e0f2fe;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      position: relative;
-    }
-    .pulse-dot::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid #34d399;
-      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.6); opacity: 0.9; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
 
     .btn-header-pill {
       background: rgba(255, 255, 255, 0.14);
@@ -285,7 +419,6 @@
       color: #fecaca;
     }
 
-    /* HERO SHOWCASE */
     .hero-showcase {
       position: relative;
       z-index: 2;
@@ -324,13 +457,8 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-text p {
-      font-size: 0.77rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
+    .hero-text p { font-size: 0.77rem; color: #cbd5e1; line-height: 1.45; }
 
-    /* WAREHOUSE SCENE */
     .warehouse-scene-wrap {
       position: relative;
       width: 162px;
@@ -347,30 +475,6 @@
       overflow: hidden;
     }
 
-    .svg-float-box { animation: boxHover 3.4s ease-in-out infinite; transform-origin: center; }
-    @keyframes boxHover {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .svg-laser-beam { animation: laserSweep 2.4s ease-in-out infinite; }
-    @keyframes laserSweep {
-      0%, 100% { transform: translateY(-7px); opacity: 0.75; }
-      50% { transform: translateY(9px); opacity: 1; }
-    }
-
-    .svg-check-badge { animation: badgePop 2.4s ease-in-out infinite; transform-origin: 126px 36px; }
-    @keyframes badgePop {
-      0%, 35%, 100% { transform: scale(1); }
-      50% { transform: scale(1.18); }
-    }
-
-    .svg-signal-wave { animation: waveFade 2s ease-out infinite; transform-origin: 112px 54px; }
-    @keyframes waveFade {
-      0% { transform: scale(0.7); opacity: 0.9; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-
     /* MAIN BODY */
     .app-body {
       padding: 18px 16px 34px;
@@ -380,7 +484,7 @@
       gap: 14px;
     }
 
-    /* ADMIN PANEL (HANYA MUNCUL JIKA USER = ADMIN & MODE ADMIN AKTIF) */
+    /* ADMIN PANEL */
     .admin-panel {
       display: none;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -407,17 +511,32 @@
       font-weight: 800;
       color: #92400e;
     }
-    .admin-desc { font-size: 0.74rem; color: #b45309; line-height: 1.4; }
+    .admin-desc { font-size: 0.73rem; color: #b45309; line-height: 1.4; }
 
-    .admin-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .gh-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.73rem;
       gap: 8px;
     }
 
-    /* USER MANAGEMENT BOX INSIDE ADMIN PANEL */
+    .gh-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+    }
+    .gh-badge.ok { color: var(--emerald-600); }
+    .gh-badge.warn { color: #b45309; }
+
+    /* USER MANAGEMENT BOX */
     .user-mgmt-box {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid #fde68a;
       border-radius: 15px;
       padding: 12px;
@@ -449,11 +568,7 @@
     }
     .mini-input:focus { border-color: var(--blue-600); }
 
-    .pt-checkbox-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .pt-checkbox-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .pt-chk-label {
       display: inline-flex;
       align-items: center;
@@ -472,7 +587,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 180px;
+      max-height: 190px;
       overflow-y: auto;
     }
     .user-row-item {
@@ -485,10 +600,12 @@
       border-radius: 10px;
       font-size: 0.74rem;
     }
-    .user-row-meta {
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      margin-top: 1px;
+    .user-row-meta { font-size: 0.67rem; color: var(--text-muted); margin-top: 1px; }
+
+    .admin-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .section-head {
@@ -654,8 +771,53 @@
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--blue-600); color: #fff; }
+    .btn-emerald { background: var(--emerald-600); color: #fff; }
     .btn-white { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
     .btn-danger-xs { background: #fee2e2; color: var(--danger); padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; }
+
+    /* MODAL GITHUB SETTINGS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 10000;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .bottom-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 18px 22px calc(26px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 35px rgba(0,0,0,0.22);
+      animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetRise {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-bar { width: 42px; height: 4px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
+    .bottom-sheet h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .bottom-sheet p { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4; }
+    .sheet-field { margin-bottom: 10px; }
+    .sheet-field label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
+    .sheet-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .sheet-input:focus { border-color: var(--blue-600); }
+    .sheet-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; margin-top: 14px; }
+    .sheet-btns .btn { padding: 11px; font-size: 0.84rem; border-radius: 13px; }
 
     /* FULLSCREEN RUNNER */
     #app-runner {
@@ -733,7 +895,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       box-shadow: 0 10px 24px rgba(0,0,0,0.28);
-      z-index: 10001;
+      z-index: 10002;
       opacity: 0;
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
@@ -746,39 +908,161 @@
 <body>
 
   <!-- =========================================================================
-       1. HALAMAN LOGIN AWAL (MUNCUL SEBELUM PORTAL)
+       1. HALAMAN LOGIN PROFESIONAL DENGAN ANIMASI GUDANG
        ========================================================================= -->
   <div id="login-screen">
-    <div class="login-card">
-      <div class="login-brand">
-        <div class="login-logo-box">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+    <div class="login-shell">
+      <div class="login-hero">
+        <div class="hero-grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="login-status-pill">
+          <span class="pulse-dot"></span>
+          <span>INVENTORY CONTROL SYSTEM</span>
+        </div>
+
+        <div class="login-scene-box" aria-hidden="true">
+          <svg width="154" height="136" viewBox="0 0 160 144" fill="none">
+            <defs>
+              <linearGradient id="loginRackGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.15"/>
+              </linearGradient>
+              <linearGradient id="loginBoxTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+              <linearGradient id="loginBoxLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+              <linearGradient id="loginBoxRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="loginLaserGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#34d399" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <path d="M80 128L18 96L80 64L142 96L80 128Z" fill="url(#loginRackGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
+            <path d="M36 96L80 73L124 96L80 119L36 96Z" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <g opacity="0.88">
+              <line x1="40" y1="42" x2="40" y2="88" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+              <line x1="74" y1="24" x2="74" y2="70" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+              <line x1="92" y1="33" x2="92" y2="79" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+              <path d="M38 66L74 47L94 57L58 76L38 66Z" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.3"/>
+              <path d="M38 44L74 25L94 35L58 54L38 44Z" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.3"/>
+              <path d="M47 59L57 54L66 59L56 64L47 59Z" fill="#bae6fd"/>
+              <path d="M47 59L56 64V71L47 66V59Z" fill="#38bdf8"/>
+              <path d="M65 50L75 45L84 50L74 55L65 50Z" fill="#bae6fd"/>
+              <path d="M65 50L74 55V62L65 57V50Z" fill="#0284c7"/>
+            </g>
+
+            <g class="svg-float-box">
+              <ellipse cx="84" cy="98" rx="22" ry="10" fill="#0b1120" fill-opacity="0.45"/>
+              <path d="M84 54L110 67L84 80L58 67L84 54Z" fill="url(#loginBoxTop)"/>
+              <path d="M58 67L84 80V106L58 93V67Z" fill="url(#loginBoxLeft)"/>
+              <path d="M110 67L84 80V106L110 93V67Z" fill="url(#loginBoxRight)"/>
+              <path d="M71 60.5L97 73.5" stroke="#fffbeb" stroke-width="3" stroke-opacity="0.75"/>
+              <path d="M91 79L103 73V83L91 89V79Z" fill="#ffffff"/>
+              <line x1="94" y1="79" x2="94" y2="86" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="97" y1="77.5" x2="97" y2="84.5" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="100" y1="76" x2="100" y2="83" stroke="#0f172a" stroke-width="1.1"/>
+            </g>
+
+            <g class="svg-laser-beam">
+              <line x1="50" y1="78" x2="120" y2="78" stroke="url(#loginLaserGlow)" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="54" y1="78" x2="116" y2="78" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round"/>
+            </g>
+
+            <circle class="svg-signal-wave" cx="112" cy="54" r="10" stroke="#34d399" stroke-width="1.5" fill="none"/>
+            <g class="svg-check-badge">
+              <circle cx="126" cy="36" r="13" fill="#10b981" stroke="#0b1120" stroke-width="2"/>
+              <path d="M120.5 36L124.2 39.8L131.8 32.2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
           </svg>
         </div>
-        <div class="eyebrow">IKA GROUP</div>
-        <h2>STOCK OPNAME</h2>
-        <p>Silakan masuk menggunakan akun operasional Anda</p>
+
+        <div class="login-hero-titles">
+          <div class="brand-eyebrow">IKA GROUP</div>
+          <h1>STOCK OPNAME</h1>
+          <p>Silakan masuk menggunakan akun operasional Anda</p>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="login-username">Username</label>
-        <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username"
-          onkeydown="if(event.key==='Enter') document.getElementById('login-password').focus()" />
-      </div>
+      <div class="login-form-wrap">
+        <div class="login-card">
+          <div class="login-card-header">
+            <span>Otentikasi Petugas</span>
+            <span class="secure-tag">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Akses Terlindungi
+            </span>
+          </div>
 
-      <div class="form-group">
-        <label for="login-password">Password / PIN</label>
-        <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password"
-          onkeydown="if(event.key==='Enter') handleLogin()" />
-      </div>
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username"
+                onkeydown="if(event.key==='Enter') document.getElementById('login-password').focus()" />
+            </div>
+          </div>
 
-      <button class="btn-login-submit" onclick="handleLogin()">Masuk ke Portal →</button>
+          <div class="form-group">
+            <label for="login-password">Password / PIN</label>
+            <div class="input-with-icon">
+              <span class="input-icon-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password"
+                onkeydown="if(event.key==='Enter') handleLogin()" />
+              <button type="button" class="btn-eye-toggle" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password" aria-label="Toggle Password">
+                <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
 
-      <div class="login-hint">
-        Akses terotorisasi &bull; Hubungi Admin <strong>ANDRI</strong> untuk pembuatan akun baru.
+          <button class="btn-login-submit" onclick="handleLogin()">
+            <span>Masuk ke Portal</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <div class="login-hint">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Akses terotorisasi &bull; Hubungi Admin <strong>ANDRI</strong> untuk pembuatan akun baru.</span>
+          </div>
+        </div>
+
+        <div class="login-footer-copy">
+          IKA GROUP &bull; Enterprise Inventory Portal
+        </div>
       </div>
     </div>
   </div>
@@ -787,7 +1071,6 @@
        2. PORTAL UTAMA STOCK OPNAME
        ========================================================================= -->
   <div class="app-shell">
-    <!-- HERO HEADER -->
     <header class="hero-header">
       <div class="hero-grid-bg"></div>
       <div class="orb orb-1"></div>
@@ -816,7 +1099,6 @@
           <p>Pilih entitas perusahaan untuk mulai penghitungan fisik & audit gudang.</p>
         </div>
 
-        <!-- ANIMATED ISOMETRIC WAREHOUSE & BARCODE SCANNER SCENE -->
         <div class="warehouse-scene-wrap" aria-hidden="true">
           <svg width="148" height="134" viewBox="0 0 160 144" fill="none">
             <defs>
@@ -888,10 +1170,18 @@
     <!-- KONTEN UTAMA -->
     <main class="app-body">
 
-      <!-- PANEL ADMINISTRATOR (KHUSUS ADMIN ANDRI) -->
+      <!-- PANEL ADMINISTRATOR (AUTO-SYNC GITHUB API) -->
       <section class="admin-panel">
         <div class="admin-head">
           <span>⚙️ Panel Administrator (ANDRI)</span>
+        </div>
+
+        <!-- STATUS KONEKSI AUTO-SYNC GITHUB -->
+        <div class="gh-status-bar">
+          <span id="gh-sync-badge" class="gh-badge warn">⚠️ Auto-Push Belum Diset</span>
+          <button class="btn btn-white" style="padding:5px 10px; font-size:0.71rem;" onclick="openGhModal()">
+            🔑 Setup GitHub Auto-Push
+          </button>
         </div>
 
         <!-- MANAJEMEN USER & HAK AKSES PT -->
@@ -914,19 +1204,19 @@
             <label class="pt-chk-label"><input type="checkbox" value="MFG" /> MFG</label>
           </div>
 
-          <button class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Tambah / Update User</button>
+          <button class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Simpan User & Auto-Publish</button>
 
           <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted); margin-top:2px;">Daftar Akun Terdaftar:</div>
           <div class="user-list-mini" id="admin-user-list"></div>
         </div>
 
         <div class="admin-desc">
-          Setelah menambah user atau mengubah link aplikasi tiap PT di bawah, klik <strong>Download config.json</strong> dan upload ke GitHub agar berlaku online untuk semua user.
+          Jika <strong>GitHub Auto-Push</strong> sudah diset, setiap penambahan user atau perubahan link PT otomatis tersimpan ke file <code>config.json</code> online di GitHub.
         </div>
 
         <div class="admin-btn-row">
-          <button class="btn btn-primary" onclick="downloadConfigJson()">⬇️ Download config.json</button>
-          <button class="btn btn-white" onclick="resetToServerConfig()">↻ Ikuti Server</button>
+          <button class="btn btn-emerald" onclick="pushConfigToGitHub(true)">☁️ Push ke GitHub Sekarang</button>
+          <button class="btn btn-white" onclick="downloadConfigJson()">⬇️ Backup config.json</button>
         </div>
       </section>
 
@@ -941,6 +1231,40 @@
     <footer class="app-footer">
       IKA GROUP &bull; Stock Opname Portal
     </footer>
+  </div>
+
+  <!-- MODAL SETUP GITHUB AUTO-PUSH (KHUSUS ADMIN ANDRI) -->
+  <div class="modal-backdrop" id="gh-modal" onclick="if(event.target===this) closeGhModal()">
+    <div class="bottom-sheet">
+      <div class="sheet-bar"></div>
+      <h3>Setup Auto-Update GitHub</h3>
+      <p>Isi data repositori GitHub Portal Anda sekali saja agar setiap perubahan user & link otomatis ter-commit ke <code>config.json</code>.</p>
+
+      <div class="sheet-field">
+        <label>Username GitHub (Owner)</label>
+        <input type="text" id="gh-owner" class="sheet-input" placeholder="contoh: andri-ikagroup" />
+      </div>
+
+      <div class="sheet-field">
+        <label>Nama Repositori Portal</label>
+        <input type="text" id="gh-repo" class="sheet-input" placeholder="contoh: portal-so" />
+      </div>
+
+      <div class="sheet-field">
+        <label>Branch (Default: main)</label>
+        <input type="text" id="gh-branch" class="sheet-input" placeholder="main" />
+      </div>
+
+      <div class="sheet-field">
+        <label>GitHub Personal Access Token (Fine-grained PAT)</label>
+        <input type="password" id="gh-token" class="sheet-input" placeholder="github_pat_xxxxxxxxxxxx" />
+      </div>
+
+      <div class="sheet-btns">
+        <button class="btn btn-white" onclick="closeGhModal()">Batal</button>
+        <button class="btn btn-primary" onclick="saveGhSettings()">Simpan Konfigurasi</button>
+      </div>
+    </div>
   </div>
 
   <!-- FULLSCREEN RUNNER -->
@@ -966,12 +1290,12 @@
     const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V2";
     const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V2";
     const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V2";
+    const GH_SETTINGS_KEY = "IKA_GROUP_GH_AUTO_SYNC_V1";
 
-    // Akun bawaan Administrator utama: ANDRI
     const DEFAULT_USERS = [
       {
         username: "ANDRI",
-        password: "123", // Silakan ubah password default ini sesuai keinginan Anda
+        password: "123",
         role: "admin",
         access: ["IKA", "ICM", "MBG", "NII", "MFG"]
       }
@@ -1024,15 +1348,23 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("login-password");
+      const icon = document.getElementById("eye-icon");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+      } else {
+        input.type = "password";
+        icon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+      }
     }
 
     function getOverrides() {
-      try {
-        return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {};
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {}; } catch { return {}; }
     }
 
     function saveOverrides(obj) {
@@ -1048,16 +1380,158 @@
     function getEffectiveUsers() {
       const ov = getOverrides();
       const list = (ov.users && Array.isArray(ov.users)) ? ov.users : (serverConfig.users || DEFAULT_USERS);
-      // Pastikan akun ANDRI selalu ada sebagai admin utama
       const hasAndri = list.some(u => u.username.toUpperCase() === "ANDRI");
-      if (!hasAndri) {
-        return [...DEFAULT_USERS, ...list];
-      }
+      if (!hasAndri) return [...DEFAULT_USERS, ...list];
       return list;
     }
 
     // =========================================================================
-    // 2. SINKRONISASI ./config.json (URLS + DAFTAR USER)
+    // 2. GITHUB AUTO-PUSH SETTINGS & API COMMIT ENGINE
+    // =========================================================================
+    function getGhSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY));
+        if (saved && saved.owner && saved.repo && saved.token) return saved;
+      } catch {}
+
+      // Auto-deteksi owner & repo jika dibuka dari domain *.github.io
+      let autoOwner = "";
+      let autoRepo = "";
+      if (window.location.hostname.endsWith(".github.io")) {
+        autoOwner = window.location.hostname.split(".")[0];
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts.length > 0) autoRepo = parts[0];
+      }
+      return { owner: autoOwner, repo: autoRepo, branch: "main", token: "" };
+    }
+
+    function updateGhBadgeUI() {
+      const badge = document.getElementById("gh-sync-badge");
+      if (!badge) return;
+      const cfg = getGhSettings();
+      if (cfg.owner && cfg.repo && cfg.token) {
+        badge.className = "gh-badge ok";
+        badge.textContent = `● Auto-Push Aktif (${cfg.owner}/${cfg.repo})`;
+      } else {
+        badge.className = "gh-badge warn";
+        badge.textContent = "⚠️ Auto-Push Belum Diset";
+      }
+    }
+
+    function openGhModal() {
+      const cfg = getGhSettings();
+      document.getElementById("gh-owner").value = cfg.owner || "";
+      document.getElementById("gh-repo").value = cfg.repo || "";
+      document.getElementById("gh-branch").value = cfg.branch || "main";
+      document.getElementById("gh-token").value = cfg.token || "";
+      document.getElementById("gh-modal").classList.add("show");
+    }
+
+    function closeGhModal() {
+      document.getElementById("gh-modal").classList.remove("show");
+    }
+
+    function saveGhSettings() {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const branch = document.getElementById("gh-branch").value.trim() || "main";
+      const token = document.getElementById("gh-token").value.trim();
+
+      if (!owner || !repo || !token) {
+        showToast("Owner, Nama Repo, dan Token wajib diisi!");
+        return;
+      }
+
+      localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({ owner, repo, branch, token }));
+      closeGhModal();
+      updateGhBadgeUI();
+      showToast("✓ Konfigurasi GitHub Auto-Push tersimpan");
+    }
+
+    async function pushConfigToGitHub(isManual = false) {
+      const cfg = getGhSettings();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (isManual) {
+          openGhModal();
+          showToast("Isi konfigurasi GitHub terlebih dahulu");
+        }
+        return false;
+      }
+
+      const urlsObj = getEffectiveUrls();
+      const usersList = getEffectiveUsers();
+      const nowStr = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      const payloadObj = {
+        group: "IKA GROUP",
+        updatedAt: nowStr,
+        urls: urlsObj,
+        users: usersList
+      };
+
+      const jsonString = JSON.stringify(payloadObj, null, 2);
+      const contentBase64 = btoa(unescape(encodeURIComponent(jsonString)));
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/config.json`;
+
+      try {
+        showToast("⏳ Menyimpan otomatis ke GitHub...");
+
+        let currentSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${cfg.branch}`, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          currentSha = fileData.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`HTTP ${getRes.status} saat membaca config.json`);
+        }
+
+        const bodyData = {
+          message: `Auto-update config.json via Portal Admin (${nowStr})`,
+          content: contentBase64,
+          branch: cfg.branch
+        };
+        if (currentSha) bodyData.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyData)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json();
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        // Update state lokal agar langsung sinkron tanpa menunggu rebuild GitHub Pages
+        serverConfig = { urls: urlsObj, users: usersList };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
+        localStorage.removeItem(OVERRIDE_KEY);
+
+        showToast("✅ Berhasil terupdate online ke GitHub!");
+        return true;
+      } catch (err) {
+        alert("Gagal auto-push ke GitHub: " + err.message + "
+
+Perubahan tetap tersimpan lokal di browser ini.");
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 3. SINKRONISASI ./config.json SAAT APLIKASI DIBUKA
     // =========================================================================
     async function syncRemoteConfig(manual = false) {
       try {
@@ -1087,7 +1561,6 @@
       }
 
       if (currentUser) {
-        // Refresh hak akses user yang sedang login jika ada perubahan
         const freshUser = getEffectiveUsers().find(u => u.username.toUpperCase() === currentUser.username.toUpperCase());
         if (freshUser) currentUser = freshUser;
         renderPortal();
@@ -1096,7 +1569,7 @@
     }
 
     // =========================================================================
-    // 3. SISTEM LOGIN & OTORISASI AKSES PERUSAHAAN
+    // 4. SISTEM LOGIN & OTORISASI AKSES PERUSAHAAN
     // =========================================================================
     function handleLogin() {
       const uname = document.getElementById("login-username").value.trim().toUpperCase();
@@ -1128,6 +1601,7 @@
       const adminBtn = document.getElementById("btn-toggle-admin");
       if (currentUser.role === "admin") {
         adminBtn.style.display = "inline-flex";
+        updateGhBadgeUI();
       } else {
         adminBtn.style.display = "none";
         adminPanelOpen = false;
@@ -1159,9 +1633,9 @@
     }
 
     // =========================================================================
-    // 4. MANAJEMEN USER BARU OLEH ADMIN ANDRI
+    // 5. MANAJEMEN USER BARU OLEH ADMIN ANDRI (OTOMATIS PUSH KE GITHUB)
     // =========================================================================
-    function addNewUser() {
+    async function addNewUser() {
       const uname = document.getElementById("new-user-name").value.trim().toUpperCase();
       const pass = document.getElementById("new-user-pass").value.trim();
 
@@ -1201,10 +1675,14 @@
       document.getElementById("new-user-name").value = "";
       document.getElementById("new-user-pass").value = "";
       renderUserList();
-      showToast(`✓ User ${uname} disimpan (Download config.json untuk online)`);
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast(`✓ User ${uname} disimpan lokal (Set Auto-Push untuk online)`);
+      }
     }
 
-    function deleteUser(username) {
+    async function deleteUser(username) {
       if (username.toUpperCase() === "ANDRI") {
         showToast("Admin utama ANDRI tidak dapat dihapus!");
         return;
@@ -1215,7 +1693,11 @@
       ov.users = users;
       saveOverrides(ov);
       renderUserList();
-      showToast(`User ${username} dihapus`);
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast(`User ${username} dihapus lokal`);
+      }
     }
 
     function renderUserList() {
@@ -1238,14 +1720,13 @@
     }
 
     // =========================================================================
-    // 5. RENDER DAFTAR PERUSAHAAN SESUAI HAK AKSES USER
+    // 6. RENDER DAFTAR PERUSAHAAN SESUAI HAK AKSES USER
     // =========================================================================
     function renderPortal() {
       if (!currentUser) return;
       const grid = document.getElementById("company-grid");
       const urls = getEffectiveUrls();
 
-      // Filter perusahaan berdasarkan hak akses user (Admin melihat semua)
       const allowedCompanies = COMPANIES_META.filter(pt =>
         currentUser.role === "admin" || (currentUser.access && currentUser.access.includes(pt.id))
       );
@@ -1297,7 +1778,7 @@
       }).join("");
     }
 
-    function updateCompanyUrl(companyId) {
+    async function updateCompanyUrl(companyId) {
       const input = document.getElementById(`url-input-${companyId}`);
       const val = input.value.trim();
 
@@ -1314,7 +1795,11 @@
       ov.urls = { ...(ov.urls || {}), [companyId]: val };
       saveOverrides(ov);
       renderPortal();
-      showToast(`✓ Link ${companyId} diset`);
+
+      const pushed = await pushConfigToGitHub(false);
+      if (!pushed) {
+        showToast(`✓ Link ${companyId} disimpan lokal`);
+      }
     }
 
     function downloadConfigJson() {
@@ -1339,13 +1824,7 @@
       a.download = "config.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("✓ config.json diunduh! Upload ke GitHub.");
-    }
-
-    function resetToServerConfig() {
-      if (!confirm("Hapus perubahan lokal dan ikuti config.json server?")) return;
-      localStorage.removeItem(OVERRIDE_KEY);
-      syncRemoteConfig(true);
+      showToast("✓ File backup config.json diunduh");
     }
 
     function handleCardTap(companyId) {
@@ -1382,7 +1861,6 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Cek sesi login aktif & sinkronisasi config.json saat halaman dibuka
     (async function init() {
       await syncRemoteConfig(false);
       try {
