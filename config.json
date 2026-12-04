@@ -5,7 +5,29 @@
     "IKA": "https://andriantombg.github.io/IKASOMOBILE/",
     "ICM": "https://andriantombg.github.io/ICMSOMOBILE/",
     "MBG": "https://andriantombg.github.io/MBGSOMOBILE/",
-    "NII": "https://username.github.io/so-nii/",
-    "MFG": "https://username.github.io/so-mfg/"
-  }
+    "NII": "",
+    "MFG": ""
+  },
+  "users": [
+    {
+      "username": "ANDRI",
+      "password": "ANDRI01",
+      "role": "admin",
+      "access": [
+        "IKA",
+        "ICM",
+        "MBG",
+        "NII",
+        "MFG"
+      ]
+    },
+    {
+      "username": "ERNA",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "ICM",
+      ]
+    }
+  ]
 }

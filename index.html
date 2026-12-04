@@ -54,12 +54,128 @@
       box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
     }
 
-    /* HERO HEADER */
+    /* =========================================================================
+       LOGIN GATE OVERLAY (WAJIB LOGIN SEBELUM PORTAL MUNCUL)
+       ========================================================================= */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    #login-screen.hidden { display: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: cardSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .login-logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120, #2563eb);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    }
+    .login-brand .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--blue-600);
+      text-transform: uppercase;
+    }
+    .login-brand h2 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin-top: 2px;
+    }
+    .login-brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--blue-600);
+      background: #fff;
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      margin-top: 4px;
+      transition: transform 0.15s ease;
+    }
+    .btn-login-submit:active { transform: scale(0.98); }
+
+    .login-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* =========================================================================
+       HERO HEADER (DESAIN PILIHAN USER)
+       ========================================================================= */
     .hero-header {
       position: relative;
       background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
       color: #fff;
-      padding: calc(16px + env(safe-area-inset-top)) 20px 38px;
+      padding: calc(16px + env(safe-area-inset-top)) 20px 28px;
       border-bottom-left-radius: 32px;
       border-bottom-right-radius: 32px;
       overflow: hidden;
@@ -98,6 +214,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      gap: 8px;
     }
 
     .live-pill {
@@ -111,7 +228,7 @@
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #e0f2fe;
     }
 
@@ -136,26 +253,36 @@
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    .btn-admin {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-header-pill {
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(8px);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 5px;
+      transition: all 0.2s ease;
     }
-    .btn-admin:active { transform: scale(0.92); }
-    .btn-admin.active {
+    .btn-header-pill:active { transform: scale(0.94); }
+    .btn-header-pill.admin-active {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       border-color: #fbbf24;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
     }
 
     /* HERO SHOWCASE */
@@ -253,50 +380,15 @@
       gap: 14px;
     }
 
-    .quick-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: -28px;
-      position: relative;
-      z-index: 5;
-    }
-
-    .stat-chip {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 12px 14px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stat-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .stat-icon.blue { background: #eff6ff; color: var(--blue-600); }
-    .stat-icon.green { background: #ecfdf5; color: var(--emerald-600); }
-
-    .stat-val { font-size: 0.92rem; font-weight: 800; color: var(--text-main); line-height: 1.1; }
-    .stat-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* ADMIN PANEL */
+    /* ADMIN PANEL (HANYA MUNCUL JIKA USER = ADMIN & MODE ADMIN AKTIF) */
     .admin-panel {
       display: none;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       border: 1px solid #fcd34d;
       border-radius: 20px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
       animation: popIn 0.25s ease;
     }
@@ -311,11 +403,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #92400e;
     }
-    .admin-desc { font-size: 0.75rem; color: #b45309; line-height: 1.45; }
+    .admin-desc { font-size: 0.74rem; color: #b45309; line-height: 1.4; }
 
     .admin-btn-row {
       display: grid;
@@ -323,11 +415,87 @@
       gap: 8px;
     }
 
+    /* USER MANAGEMENT BOX INSIDE ADMIN PANEL */
+    .user-mgmt-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #fde68a;
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .user-mgmt-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .user-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .mini-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      background: #fff;
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--blue-600); }
+
+    .pt-checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pt-chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pt-chk-label input { accent-color: var(--blue-600); }
+
+    .user-list-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .user-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+    }
+    .user-row-meta {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 4px 0;
+      padding: 2px 4px 0;
     }
     .section-head h2 {
       font-size: 0.82rem;
@@ -386,7 +554,7 @@
       user-select: none;
     }
     .pt-tap-zone:active { background: #f8fafc; transform: scale(0.985); }
-    .pt-card.disabled .pt-tap-zone { opacity: 0.75; }
+    .pt-card.disabled .pt-tap-zone { opacity: 0.76; }
 
     .pt-art {
       width: 56px;
@@ -422,7 +590,7 @@
 
     .pt-details { flex: 1; min-width: 0; }
     .pt-name { font-size: 0.94rem; font-weight: 800; color: var(--text-main); line-height: 1.25; margin-bottom: 3px; }
-    .pt-meta { font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 7px; }
+    .pt-meta { font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
 
     .status-tag {
       display: inline-flex;
@@ -434,7 +602,7 @@
       border-radius: 999px;
     }
     .tag-ready { background: var(--emerald-bg); color: var(--emerald-600); }
-    .tag-empty { background: #f1f5f9; color: #64748b; }
+    .tag-process { background: var(--amber-bg); color: var(--amber-600); }
 
     .pt-action-arrow {
       width: 35px;
@@ -487,6 +655,7 @@
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--blue-600); color: #fff; }
     .btn-white { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
+    .btn-danger-xs { background: #fee2e2; color: var(--danger); padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; }
 
     /* FULLSCREEN RUNNER */
     #app-runner {
@@ -552,56 +721,6 @@
 
     #app-frame { flex: 1; width: 100%; border: none; background: #fff; }
 
-    /* BOTTOM SHEET MODAL PIN */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.62);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 10000;
-    }
-    .modal-backdrop.show { display: flex; }
-
-    .bottom-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 18px 22px calc(26px + env(safe-area-inset-bottom));
-      box-shadow: 0 -12px 35px rgba(0,0,0,0.22);
-      animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes sheetRise {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .sheet-bar { width: 42px; height: 4px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 16px; }
-    .bottom-sheet h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
-    .bottom-sheet p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
-
-    .pin-input {
-      width: 100%;
-      padding: 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      font-size: 1.25rem;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 6px;
-      margin-bottom: 16px;
-      outline: none;
-    }
-    .pin-input:focus { border-color: var(--blue-600); }
-
-    .sheet-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
-    .sheet-btns .btn { padding: 12px; font-size: 0.86rem; border-radius: 14px; }
-
     .toast {
       position: fixed;
       bottom: 26px;
@@ -626,6 +745,47 @@
 </head>
 <body>
 
+  <!-- =========================================================================
+       1. HALAMAN LOGIN AWAL (MUNCUL SEBELUM PORTAL)
+       ========================================================================= -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo-box">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="eyebrow">IKA GROUP</div>
+        <h2>STOCK OPNAME</h2>
+        <p>Silakan masuk menggunakan akun operasional Anda</p>
+      </div>
+
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username"
+          onkeydown="if(event.key==='Enter') document.getElementById('login-password').focus()" />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password / PIN</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password"
+          onkeydown="if(event.key==='Enter') handleLogin()" />
+      </div>
+
+      <button class="btn-login-submit" onclick="handleLogin()">Masuk ke Portal →</button>
+
+      <div class="login-hint">
+        Akses terotorisasi &bull; Hubungi Admin <strong>ANDRI</strong> untuk pembuatan akun baru.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. PORTAL UTAMA STOCK OPNAME
+       ========================================================================= -->
   <div class="app-shell">
     <!-- HERO HEADER -->
     <header class="hero-header">
@@ -636,11 +796,17 @@
       <div class="top-bar">
         <div class="live-pill">
           <span class="pulse-dot"></span>
-          <span>INVENTORY CONTROL</span>
+          <span id="active-user-badge">USER</span>
         </div>
-        <button id="btn-toggle-admin" class="btn-admin" onclick="handleAdminButton()">
-          🔒 Admin
-        </button>
+
+        <div class="top-actions">
+          <button id="btn-toggle-admin" class="btn-header-pill" style="display:none;" onclick="toggleAdminPanel()">
+            ⚙️ Kelola
+          </button>
+          <button class="btn-header-pill btn-logout" onclick="handleLogout()" title="Keluar Akun">
+            Keluar
+          </button>
+        </div>
       </div>
 
       <div class="hero-showcase">
@@ -721,58 +887,59 @@
 
     <!-- KONTEN UTAMA -->
     <main class="app-body">
-      <div class="quick-stats">
-        <div class="stat-chip">
-          <div class="stat-icon blue">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="stat-val" id="stat-ready-count">0 / 5 PT</div>
-            <div class="stat-lbl">Link Terhubung</div>
-          </div>
-        </div>
 
-        <div class="stat-chip">
-          <div class="stat-icon green">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="stat-val" id="config-sync-status">Memuat...</div>
-            <div class="stat-lbl" id="config-sync-sub">config.json</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PANEL ADMINISTRATOR -->
+      <!-- PANEL ADMINISTRATOR (KHUSUS ADMIN ANDRI) -->
       <section class="admin-panel">
         <div class="admin-head">
-          <span>⚙️ Manajemen Link Pusat (config.json)</span>
+          <span>⚙️ Panel Administrator (ANDRI)</span>
         </div>
+
+        <!-- MANAJEMEN USER & HAK AKSES PT -->
+        <div class="user-mgmt-box">
+          <div class="user-mgmt-title">
+            <span>👤 Tambah User & Hak Akses PT</span>
+          </div>
+
+          <div class="user-form-grid">
+            <input type="text" id="new-user-name" class="mini-input" placeholder="Username baru (cth: ERNA)" />
+            <input type="text" id="new-user-pass" class="mini-input" placeholder="Password / PIN" />
+          </div>
+
+          <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted);">Pilih Akses Perusahaan:</div>
+          <div class="pt-checkbox-group" id="new-user-pt-checks">
+            <label class="pt-chk-label"><input type="checkbox" value="IKA" checked /> IKA</label>
+            <label class="pt-chk-label"><input type="checkbox" value="ICM" /> ICM</label>
+            <label class="pt-chk-label"><input type="checkbox" value="MBG" /> MBG</label>
+            <label class="pt-chk-label"><input type="checkbox" value="NII" /> NII</label>
+            <label class="pt-chk-label"><input type="checkbox" value="MFG" /> MFG</label>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Tambah / Update User</button>
+
+          <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted); margin-top:2px;">Daftar Akun Terdaftar:</div>
+          <div class="user-list-mini" id="admin-user-list"></div>
+        </div>
+
         <div class="admin-desc">
-          Edit link di kartu bawah untuk uji coba lokal, lalu klik <strong>Download config.json</strong> dan timpa file <code>config.json</code> di repositori GitHub Portal agar otomatis berlaku untuk semua user.
+          Setelah menambah user atau mengubah link aplikasi tiap PT di bawah, klik <strong>Download config.json</strong> dan upload ke GitHub agar berlaku online untuk semua user.
         </div>
+
         <div class="admin-btn-row">
           <button class="btn btn-primary" onclick="downloadConfigJson()">⬇️ Download config.json</button>
-          <button class="btn btn-white" onclick="resetToServerConfig()">↻ Ikuti Server GitHub</button>
+          <button class="btn btn-white" onclick="resetToServerConfig()">↻ Ikuti Server</button>
         </div>
       </section>
 
       <div class="section-head">
-        <h2>Daftar Perusahaan (5 Entitas)</h2>
-        <button class="refresh-config-btn" onclick="syncRemoteConfig(true)">↻ Cek Update</button>
+        <h2>Daftar Perusahaan</h2>
+        <button class="refresh-config-btn" onclick="syncRemoteConfig(true)">↻ Refresh</button>
       </div>
 
       <div class="company-list" id="company-grid"></div>
     </main>
 
     <footer class="app-footer">
-      IKA GROUP &bull; Stock Opname Portal (config.json Sync)
+      IKA GROUP &bull; Stock Opname Portal
     </footer>
   </div>
 
@@ -789,31 +956,26 @@
     <iframe id="app-frame" allow="camera; geolocation; clipboard-read; clipboard-write"></iframe>
   </div>
 
-  <!-- BOTTOM SHEET MODAL PIN -->
-  <div class="modal-backdrop" id="pin-modal" onclick="if(event.target===this) closePinModal()">
-    <div class="bottom-sheet">
-      <div class="sheet-bar"></div>
-      <h3>Verifikasi Administrator</h3>
-      <p>Masukkan PIN Admin untuk mengelola konfigurasi link GitHub Pages.</p>
-      <input type="password" inputmode="numeric" id="pin-input" class="pin-input" placeholder="••••••" maxlength="12"
-        onkeydown="if(event.key==='Enter') verifyPin()" />
-      <div class="sheet-btns">
-        <button class="btn btn-white" onclick="closePinModal()">Batal</button>
-        <button class="btn btn-primary" onclick="verifyPin()">Masuk Admin</button>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     // =========================================================================
-    // KONFIGURASI PORTAL IKA GROUP (TERINTEGRASI DENGAN ./config.json)
+    // 1. KONFIGURASI DATA PERUSAHAAN & DEFAULT ADMIN "ANDRI"
     // =========================================================================
-    const ADMIN_PIN = "123456";
     const CONFIG_FILE_URL = "./config.json";
-    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V1";
-    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V1";
+    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V2";
+    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V2";
+    const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V2";
+
+    // Akun bawaan Administrator utama: ANDRI
+    const DEFAULT_USERS = [
+      {
+        username: "ANDRI",
+        password: "123", // Silakan ubah password default ini sesuai keinginan Anda
+        role: "admin",
+        access: ["IKA", "ICM", "MBG", "NII", "MFG"]
+      }
+    ];
 
     const COMPANIES_META = [
       {
@@ -853,9 +1015,10 @@
       }
     ];
 
-    let isAdmin = false;
+    let currentUser = null;
+    let adminPanelOpen = false;
     let activeUrl = "";
-    let serverConfig = {}; // Data dari ./config.json (atau cache lokal saat offline)
+    let serverConfig = { urls: {}, users: [...DEFAULT_USERS] };
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -864,7 +1027,7 @@
       setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function getAdminOverrides() {
+    function getOverrides() {
       try {
         return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {};
       } catch {
@@ -872,73 +1035,229 @@
       }
     }
 
-    function setAdminOverride(companyId, url) {
-      const current = getAdminOverrides();
-      current[companyId] = url.trim();
-      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(current));
+    function saveOverrides(obj) {
+      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(obj));
     }
 
-    function getEffectiveUrl(companyId) {
-      const overrides = getAdminOverrides();
-      if (overrides[companyId] !== undefined) {
-        return overrides[companyId].trim();
+    function getEffectiveUrls() {
+      const ov = getOverrides();
+      const base = serverConfig.urls || {};
+      return { ...base, ...(ov.urls || {}) };
+    }
+
+    function getEffectiveUsers() {
+      const ov = getOverrides();
+      const list = (ov.users && Array.isArray(ov.users)) ? ov.users : (serverConfig.users || DEFAULT_USERS);
+      // Pastikan akun ANDRI selalu ada sebagai admin utama
+      const hasAndri = list.some(u => u.username.toUpperCase() === "ANDRI");
+      if (!hasAndri) {
+        return [...DEFAULT_USERS, ...list];
       }
-      return (serverConfig[companyId] || "").trim();
+      return list;
     }
 
     // =========================================================================
-    // SINKRONISASI OTOMATIS DARI ./config.json (DENGAN FALLBACK OFFLINE)
+    // 2. SINKRONISASI ./config.json (URLS + DAFTAR USER)
     // =========================================================================
     async function syncRemoteConfig(manual = false) {
-      const statusEl = document.getElementById("config-sync-status");
-      const subEl = document.getElementById("config-sync-sub");
-
-      // Muat cache lokal dulu agar UI instan tanpa menunggu jaringan
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-        if (cached && cached.urls) {
-          serverConfig = cached.urls;
-          renderPortal();
+        if (cached) {
+          serverConfig = {
+            urls: cached.urls || {},
+            users: cached.users || [...DEFAULT_USERS]
+          };
         }
       } catch {}
 
       try {
-        // Tambahkan cache-buster ?t= agar selalu membaca config.json terbaru di GitHub
         const res = await fetch(`${CONFIG_FILE_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
-        // Mendukung format { "urls": { "IKA": "..." } } maupun format datar { "IKA": "..." }
-        const parsedUrls = data.urls ? data.urls : data;
-        serverConfig = parsedUrls;
+        serverConfig = {
+          urls: data.urls || {},
+          users: Array.isArray(data.users) && data.users.length > 0 ? data.users : [...DEFAULT_USERS]
+        };
 
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          syncedAt: new Date().toISOString(),
-          urls: parsedUrls
-        }));
+        localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
+        if (manual) showToast("✓ Data terbaru diperbarui");
+      } catch {
+        if (manual) showToast("Menggunakan data tersimpan lokal");
+      }
 
-        statusEl.textContent = "Cloud Sync";
-        subEl.textContent = data.updatedAt ? `Update: ${data.updatedAt}` : "config.json Aktif";
+      if (currentUser) {
+        // Refresh hak akses user yang sedang login jika ada perubahan
+        const freshUser = getEffectiveUsers().find(u => u.username.toUpperCase() === currentUser.username.toUpperCase());
+        if (freshUser) currentUser = freshUser;
         renderPortal();
-        if (manual) showToast("✓ Konfigurasi terbaru dimuat");
-      } catch (err) {
-        // Jika offline atau dibuka langsung sebagai file lokal (file://)
-        const hasCache = Object.keys(serverConfig).length > 0;
-        statusEl.textContent = hasCache ? "Offline Cache" : "Mode Lokal";
-        subEl.textContent = hasCache ? "Menggunakan data tersimpan" : "Menunggu config.json";
-        renderPortal();
-        if (manual) showToast("Offline: menggunakan cache lokal");
+        renderUserList();
       }
     }
 
-    function renderPortal() {
-      const grid = document.getElementById("company-grid");
-      let readyCount = 0;
+    // =========================================================================
+    // 3. SISTEM LOGIN & OTORISASI AKSES PERUSAHAAN
+    // =========================================================================
+    function handleLogin() {
+      const uname = document.getElementById("login-username").value.trim().toUpperCase();
+      const pass = document.getElementById("login-password").value.trim();
 
-      grid.innerHTML = COMPANIES_META.map(pt => {
-        const url = getEffectiveUrl(pt.id);
+      if (!uname || !pass) {
+        showToast("Isi username dan password!");
+        return;
+      }
+
+      const users = getEffectiveUsers();
+      const matched = users.find(u => u.username.toUpperCase() === uname && u.password === pass);
+
+      if (!matched) {
+        showToast("Username atau password salah!");
+        return;
+      }
+
+      currentUser = matched;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched));
+      applyLoggedInUI();
+      showToast(`Selamat datang, ${matched.username}`);
+    }
+
+    function applyLoggedInUI() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("active-user-badge").textContent = currentUser.username.toUpperCase();
+
+      const adminBtn = document.getElementById("btn-toggle-admin");
+      if (currentUser.role === "admin") {
+        adminBtn.style.display = "inline-flex";
+      } else {
+        adminBtn.style.display = "none";
+        adminPanelOpen = false;
+        document.body.classList.remove("admin-mode");
+      }
+
+      renderPortal();
+      renderUserList();
+    }
+
+    function handleLogout() {
+      if (!confirm("Keluar dari akun " + currentUser.username + "?")) return;
+      currentUser = null;
+      adminPanelOpen = false;
+      document.body.classList.remove("admin-mode");
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("login-username").value = "";
+      document.getElementById("login-password").value = "";
+      document.getElementById("login-screen").classList.remove("hidden");
+    }
+
+    function toggleAdminPanel() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      adminPanelOpen = !adminPanelOpen;
+      document.body.classList.toggle("admin-mode", adminPanelOpen);
+      const btn = document.getElementById("btn-toggle-admin");
+      btn.classList.toggle("admin-active", adminPanelOpen);
+      btn.textContent = adminPanelOpen ? "✕ Tutup Admin" : "⚙️ Kelola";
+    }
+
+    // =========================================================================
+    // 4. MANAJEMEN USER BARU OLEH ADMIN ANDRI
+    // =========================================================================
+    function addNewUser() {
+      const uname = document.getElementById("new-user-name").value.trim().toUpperCase();
+      const pass = document.getElementById("new-user-pass").value.trim();
+
+      if (!uname || !pass) {
+        showToast("Nama user dan password wajib diisi!");
+        return;
+      }
+
+      const checkedBoxes = document.querySelectorAll("#new-user-pt-checks input[type='checkbox']:checked");
+      const accessList = Array.from(checkedBoxes).map(cb => cb.value);
+
+      if (accessList.length === 0) {
+        showToast("Pilih minimal 1 perusahaan!");
+        return;
+      }
+
+      const users = [...getEffectiveUsers()];
+      const existingIdx = users.findIndex(u => u.username.toUpperCase() === uname);
+
+      const userObj = {
+        username: uname,
+        password: pass,
+        role: uname === "ANDRI" ? "admin" : "staff",
+        access: uname === "ANDRI" ? ["IKA", "ICM", "MBG", "NII", "MFG"] : accessList
+      };
+
+      if (existingIdx >= 0) {
+        users[existingIdx] = userObj;
+      } else {
+        users.push(userObj);
+      }
+
+      const ov = getOverrides();
+      ov.users = users;
+      saveOverrides(ov);
+
+      document.getElementById("new-user-name").value = "";
+      document.getElementById("new-user-pass").value = "";
+      renderUserList();
+      showToast(`✓ User ${uname} disimpan (Download config.json untuk online)`);
+    }
+
+    function deleteUser(username) {
+      if (username.toUpperCase() === "ANDRI") {
+        showToast("Admin utama ANDRI tidak dapat dihapus!");
+        return;
+      }
+      if (!confirm(`Hapus akses user ${username}?`)) return;
+      const users = getEffectiveUsers().filter(u => u.username.toUpperCase() !== username.toUpperCase());
+      const ov = getOverrides();
+      ov.users = users;
+      saveOverrides(ov);
+      renderUserList();
+      showToast(`User ${username} dihapus`);
+    }
+
+    function renderUserList() {
+      const container = document.getElementById("admin-user-list");
+      if (!container) return;
+      const users = getEffectiveUsers();
+
+      container.innerHTML = users.map(u => {
+        const isMainAdmin = u.username.toUpperCase() === "ANDRI";
+        return `
+          <div class="user-row-item">
+            <div>
+              <strong>${escapeHtml(u.username)}</strong> ${isMainAdmin ? '<span style="color:#d97706; font-size:0.66rem;">(ADMIN)</span>' : ''}
+              <div class="user-row-meta">Akses: ${u.access.join(", ")} &bull; Pass: ${escapeHtml(u.password)}</div>
+            </div>
+            ${!isMainAdmin ? `<button class="btn btn-danger-xs" onclick="deleteUser('${escapeHtml(u.username)}')">Hapus</button>` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. RENDER DAFTAR PERUSAHAAN SESUAI HAK AKSES USER
+    // =========================================================================
+    function renderPortal() {
+      if (!currentUser) return;
+      const grid = document.getElementById("company-grid");
+      const urls = getEffectiveUrls();
+
+      // Filter perusahaan berdasarkan hak akses user (Admin melihat semua)
+      const allowedCompanies = COMPANIES_META.filter(pt =>
+        currentUser.role === "admin" || (currentUser.access && currentUser.access.includes(pt.id))
+      );
+
+      if (allowedCompanies.length === 0) {
+        grid.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Akun Anda belum memiliki akses ke perusahaan mana pun. Hubungi Admin ANDRI.</div>`;
+        return;
+      }
+
+      grid.innerHTML = allowedCompanies.map(pt => {
+        const url = (urls[pt.id] || "").trim();
         const isReady = Boolean(url);
-        if (isReady) readyCount++;
 
         return `
           <div class="pt-card ${isReady ? '' : 'disabled'}">
@@ -950,12 +1269,11 @@
 
               <div class="pt-details">
                 <div class="pt-name">${pt.name}</div>
-                <div class="pt-meta">
-                  ${isReady ? escapeHtml(url) : pt.subtitle}
-                </div>
-                <span class="status-tag ${isReady ? 'tag-ready' : 'tag-empty'}">
-                  ${isReady ? '● GitHub Link Aktif' : '○ Link Belum Diatur'}
-                </span>
+                <div class="pt-meta">${pt.subtitle}</div>
+                ${isReady
+                  ? `<span class="status-tag tag-ready">● Ketuk untuk Mulai SO</span>`
+                  : `<span class="status-tag tag-process">⏳ Aplikasi dalam proses</span>`
+                }
               </div>
 
               <div class="pt-action-arrow">
@@ -965,7 +1283,7 @@
               </div>
             </div>
 
-            <!-- EDITOR URL KHUSUS MODE ADMIN -->
+            <!-- EDITOR URL KHUSUS ADMIN -->
             <div class="pt-admin-bar">
               <div class="url-input-group">
                 <input type="url" id="url-input-${pt.id}" class="url-input"
@@ -977,9 +1295,6 @@
           </div>
         `;
       }).join("");
-
-      document.getElementById("stat-ready-count").textContent =
-        `${readyCount} / ${COMPANIES_META.length} PT`;
     }
 
     function updateCompanyUrl(companyId) {
@@ -990,25 +1305,21 @@
         showToast("URL harus diawali https://");
         return;
       }
-
       if (val.includes("github.com/") && val.includes("/blob/")) {
-        alert("Gunakan link GitHub Pages (contoh: https://nama.github.io/repo/), bukan link kode github.com/.../blob/...");
+        alert("Gunakan link GitHub Pages (https://nama.github.io/repo/), bukan link kode /blob/...");
         return;
       }
 
-      setAdminOverride(companyId, val);
+      const ov = getOverrides();
+      ov.urls = { ...(ov.urls || {}), [companyId]: val };
+      saveOverrides(ov);
       renderPortal();
-      showToast(`✓ ${companyId} diset (Download config.json untuk publish)`);
+      showToast(`✓ Link ${companyId} diset`);
     }
 
-    // =========================================================================
-    // GENERATOR FILE config.json SIAP UPLOAD KE GITHUB
-    // =========================================================================
     function downloadConfigJson() {
-      const urlsObj = {};
-      COMPANIES_META.forEach(pt => {
-        urlsObj[pt.id] = getEffectiveUrl(pt.id);
-      });
+      const urlsObj = getEffectiveUrls();
+      const usersList = getEffectiveUsers();
 
       const nowStr = new Date().toLocaleDateString("id-ID", {
         day: "2-digit", month: "short", year: "numeric"
@@ -1017,7 +1328,8 @@
       const configPayload = {
         group: "IKA GROUP",
         updatedAt: nowStr,
-        urls: urlsObj
+        urls: urlsObj,
+        users: usersList
       };
 
       const blob = new Blob([JSON.stringify(configPayload, null, 2)], { type: "application/json" });
@@ -1027,26 +1339,22 @@
       a.download = "config.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("✓ File config.json diunduh! Upload ke GitHub.");
+      showToast("✓ config.json diunduh! Upload ke GitHub.");
     }
 
     function resetToServerConfig() {
-      if (!confirm("Hapus perubahan lokal dan gunakan link dari config.json server?")) return;
+      if (!confirm("Hapus perubahan lokal dan ikuti config.json server?")) return;
       localStorage.removeItem(OVERRIDE_KEY);
       syncRemoteConfig(true);
     }
 
     function handleCardTap(companyId) {
       const pt = COMPANIES_META.find(c => c.id === companyId);
-      const url = getEffectiveUrl(companyId);
+      const urls = getEffectiveUrls();
+      const url = (urls[companyId] || "").trim();
 
       if (!url) {
-        if (isAdmin) {
-          document.getElementById(`url-input-${companyId}`).focus();
-          showToast("Tempel link GitHub Pages di kolom bawah");
-        } else {
-          showToast("Link PT ini belum diatur di config.json");
-        }
+        showToast("Aplikasi dalam proses");
         return;
       }
 
@@ -1060,7 +1368,7 @@
     function reloadActiveApp() {
       if (!activeUrl) return;
       document.getElementById("app-frame").src = activeUrl;
-      showToast("Memuat ulang dari GitHub...");
+      showToast("Memuat ulang...");
     }
 
     function closeApp() {
@@ -1070,46 +1378,24 @@
       document.getElementById("app-runner").classList.remove("open");
     }
 
-    function handleAdminButton() {
-      if (isAdmin) {
-        isAdmin = false;
-        document.body.classList.remove("admin-mode");
-        const btn = document.getElementById("btn-toggle-admin");
-        btn.classList.remove("active");
-        btn.textContent = "🔒 Admin";
-        showToast("Mode Admin dinonaktifkan");
-      } else {
-        document.getElementById("pin-input").value = "";
-        document.getElementById("pin-modal").classList.add("show");
-        setTimeout(() => document.getElementById("pin-input").focus(), 120);
-      }
-    }
-
-    function closePinModal() {
-      document.getElementById("pin-modal").classList.remove("show");
-    }
-
-    function verifyPin() {
-      const val = document.getElementById("pin-input").value;
-      if (val === ADMIN_PIN) {
-        isAdmin = true;
-        closePinModal();
-        document.body.classList.add("admin-mode");
-        const btn = document.getElementById("btn-toggle-admin");
-        btn.classList.add("active");
-        btn.textContent = "🔓 Keluar Admin";
-        showToast("Mode Admin aktif");
-      } else {
-        showToast("PIN Admin salah!");
-      }
-    }
-
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Jalankan sinkronisasi otomatis saat portal dibuka
-    syncRemoteConfig(false);
+    // Cek sesi login aktif & sinkronisasi config.json saat halaman dibuka
+    (async function init() {
+      await syncRemoteConfig(false);
+      try {
+        const savedSession = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+        if (savedSession && savedSession.username) {
+          const validUser = getEffectiveUsers().find(u => u.username.toUpperCase() === savedSession.username.toUpperCase());
+          if (validUser) {
+            currentUser = validUser;
+            applyLoggedInUI();
+          }
+        }
+      } catch {}
+    })();
   </script>
 </body>
 </html>
