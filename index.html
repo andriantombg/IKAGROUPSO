@@ -215,7 +215,7 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       color: rgba(100, 116, 139, 0.85);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(226, 232, 240, 0.9);
       padding: 3px 8px;
@@ -759,7 +759,7 @@
 
     @keyframes cardSlideUp {
       from { opacity: 0; transform: translateY(18px); }
-      to {{ opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .pt-card:not(.disabled):hover {
@@ -841,7 +841,7 @@
     }
     .pt-card:not(.disabled):hover .pt-action-arrow { background: var(--blue-600); color: #fff; transform: translateX(2px); }
 
-    /* ADMIN URL EDITOR */
+    /* ADMIN URL EDITOR (TERSEMBUNYI SECARA DEFAULT, HANYA MUNCUL JIKA ADMIN AKTIF) */
     .pt-admin-bar {
       display: none;
       background: #f8fafc;
@@ -881,7 +881,7 @@
     .btn-white { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
     .btn-danger-xs { background: #fee2e2; color: var(--danger); padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; }
 
-    /* MODAL GITHUB SETTINGS */
+    /* MODAL GITHUB SETTINGS (WAJIB HIDDEN SECARA DEFAULT) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -925,7 +925,7 @@
     .sheet-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; margin-top: 14px; }
     .sheet-btns .btn { padding: 11px; font-size: 0.84rem; border-radius: 13px; }
 
-    /* FULLSCREEN RUNNER */
+    /* FULLSCREEN RUNNER (WAJIB HIDDEN SECARA DEFAULT) */
     #app-runner {
       position: fixed;
       inset: 0;
@@ -989,6 +989,7 @@
 
     #app-frame { flex: 1; width: 100%; border: none; background: #fff; }
 
+    /* TOAST NOTIFICATION (WAJIB HIDDEN SAAT TIDAK AKTIF) */
     .toast {
       position: fixed;
       bottom: 34px;
@@ -1003,6 +1004,7 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.28);
       z-index: 10002;
       opacity: 0;
+      pointer-events: none;
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
     }
@@ -1036,7 +1038,7 @@
        NOTES VERSION POJOK KANAN BAWAH
        ========================================================================= -->
   <div class="version-corner-note" id="version-corner-note" onclick="checkAppVersionUpdate(true)" title="Ketuk untuk memeriksa pembaruan versi">
-    IKAGROUPSO VERSION 2026.12.002
+    IKAGROUPSO VERSION 2026.12.003
   </div>
 
   <!-- =========================================================================
@@ -1418,7 +1420,7 @@
     // =========================================================================
     // 1. KONFIGURASI VERSI APLIKASI, PERUSAHAAN & DEFAULT ADMIN "ANDRI"
     // =========================================================================
-    const APP_VERSION = "2026.12.002";
+    const APP_VERSION = "2026.12.003";
     const CONFIG_FILE_URL = "./config.json";
     const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V3";
     const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V3";
