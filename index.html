@@ -196,7 +196,7 @@
     #login-screen {
       position: fixed;
       inset: 0;
-      z-index: 9500;
+      z-index: 9700;
       background: radial-gradient(circle at top, #dbeafe 0%, #cbd5e1 100%);
       display: flex;
       justify-content: center;
@@ -624,7 +624,7 @@
   </div>
 
   <div class="version-corner-note" id="version-corner-note" onclick="checkAppVersionUpdate(true)" title="Ketuk untuk memeriksa pembaruan versi">
-    IKAGROUPSO VERSION 2026.12.006
+    IKAGROUPSO VERSION 2026.12.007
   </div>
 
   <div id="login-screen">
@@ -1003,11 +1003,11 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const APP_VERSION = "2026.12.006";
+    const APP_VERSION = "2026.12.007";
     const CONFIG_FILE_URL = "./config.json";
-    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V6";
-    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V6";
-    const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V6";
+    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V7";
+    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V7";
+    const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V7";
     const GH_SETTINGS_KEY = "IKA_GROUP_GH_AUTO_SYNC_V1";
 
     const ALL_PT_IDS = ["IKA", "ICM", "MBG", "NII", "MFG", "IKAR", "KPI"];
@@ -1132,9 +1132,7 @@
           updateInstallCardVisibility();
         }
       } else {
-        alert("Untuk menginstal ke layar HP:
-• Android (Chrome): buka menu titik tiga (⋮) > 'Instal aplikasi' atau 'Tambahkan ke layar utama'.
-• iPhone (Safari): ketuk ikon Share > 'Add to Home Screen'.");
+        alert("Untuk menginstal ke layar HP:\n• Android (Chrome): buka menu titik tiga (⋮) > \'Instal aplikasi\' atau \'Tambahkan ke layar utama\'.\n• iPhone (Safari): ketuk ikon Share > \'Add to Home Screen\'.");
       }
     }
 
@@ -1735,6 +1733,17 @@
       await checkAppVersionUpdate(false);
       setInterval(() => checkAppVersionUpdate(false), 120000);
     });
+  
+    document.addEventListener("DOMContentLoaded", function () {
+      const loginBtn = document.getElementById("btn-login-submit");
+      if (loginBtn) {
+        loginBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (typeof handleLogin === "function") handleLogin();
+        });
+      }
+    });
+
   </script>
 </body>
 </html>
