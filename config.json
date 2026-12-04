@@ -26,7 +26,7 @@
       "password": "123",
       "role": "staff",
       "access": [
-        "ICM",
+        "ICM"
       ]
     }
   ]
