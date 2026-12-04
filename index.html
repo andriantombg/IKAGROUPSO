@@ -129,6 +129,109 @@
     }
 
     /* =========================================================================
+       UPDATE BANNER NOTIFICATION (VERSI TERBARU TERSEDIA)
+       ========================================================================= */
+    .update-banner {
+      display: none;
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 11px 14px;
+      z-index: 10005;
+      box-shadow: 0 14px 32px rgba(11, 17, 32, 0.38);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: slideDownBanner 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .update-banner.show { display: flex; }
+
+    @keyframes slideDownBanner {
+      from { opacity: 0; transform: translate(-50%, -24px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .update-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .update-icon-pulse {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .update-banner-text strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f0f9ff;
+    }
+    .update-banner-text span {
+      display: block;
+      font-size: 0.68rem;
+      color: #bae6fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-update-now {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .btn-update-now:active { transform: scale(0.95); }
+
+    /* =========================================================================
+       FLOATING VERSION WATERMARK (POJOK KANAN BAWAH)
+       ========================================================================= */
+    .version-corner-note {
+      position: fixed;
+      right: 12px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      z-index: 9600;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: rgba(100, 116, 139, 0.85);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: all 0.2s ease;
+    }
+    .version-corner-note:hover {
+      color: var(--navy-900);
+      background: #ffffff;
+    }
+
+    /* =========================================================================
        1. LOGIN SCREEN — MOBILE APP HERO + FLOATING CARD
        ========================================================================= */
     #login-screen {
@@ -214,7 +317,7 @@
     .login-hero-titles p { font-size: 0.8rem; color: #cbd5e1; }
 
     .login-form-wrap {
-      padding: 0 18px 28px;
+      padding: 0 18px 36px;
       margin-top: -36px;
       position: relative;
       z-index: 5;
@@ -318,7 +421,7 @@
       color: #fff;
       font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -480,7 +583,7 @@
 
     /* MAIN BODY */
     .app-body {
-      padding: 18px 16px 34px;
+      padding: 18px 16px 42px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -656,7 +759,7 @@
 
     @keyframes cardSlideUp {
       from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      to {{ opacity: 1; transform: translateY(0); }
     }
 
     .pt-card:not(.disabled):hover {
@@ -888,7 +991,7 @@
 
     .toast {
       position: fixed;
-      bottom: 26px;
+      bottom: 34px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
       background: var(--navy-950);
@@ -905,10 +1008,36 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .app-footer { text-align: center; padding: 14px; font-size: 0.72rem; color: #94a3b8; }
+    .app-footer { text-align: left; padding: 14px 18px; font-size: 0.72rem; color: #94a3b8; }
   </style>
 </head>
 <body>
+
+  <!-- =========================================================================
+       BANNER NOTIFIKASI PEMBARUAN VERSI TERBARU
+       ========================================================================= -->
+  <div id="update-banner" class="update-banner" role="alert">
+    <div class="update-banner-info">
+      <div class="update-icon-pulse">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <div class="update-banner-text">
+        <strong>Sudah ada versi terbaru!</strong>
+        <span id="update-banner-sub">Versi baru siap dimuat</span>
+      </div>
+    </div>
+    <button type="button" class="btn-update-now" onclick="applyLatestUpdate()">Muat Ulang</button>
+  </div>
+
+  <!-- =========================================================================
+       NOTES VERSION POJOK KANAN BAWAH
+       ========================================================================= -->
+  <div class="version-corner-note" id="version-corner-note" onclick="checkAppVersionUpdate(true)" title="Ketuk untuk memeriksa pembaruan versi">
+    IKAGROUPSO VERSION 2026.12.002
+  </div>
 
   <!-- =========================================================================
        1. HALAMAN LOGIN PROFESIONAL DENGAN ANIMASI GUDANG
@@ -1011,47 +1140,47 @@
             </span>
           </div>
 
-          <div class="form-group">
-            <label for="login-username">Username</label>
-            <div class="input-with-icon">
-              <span class="input-icon-left">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </span>
-              <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username"
-                onkeydown="if(event.key==='Enter') document.getElementById('login-password').focus()" />
+          <form onsubmit="event.preventDefault(); handleLogin();">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <div class="input-with-icon">
+                <span class="input-icon-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username" />
+              </div>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="login-password">Password / PIN</label>
-            <div class="input-with-icon">
-              <span class="input-icon-left">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-              </span>
-              <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password"
-                onkeydown="if(event.key==='Enter') handleLogin()" />
-              <button type="button" class="btn-eye-toggle" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password" aria-label="Toggle Password">
-                <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
+            <div class="form-group">
+              <label for="login-password">Password / PIN</label>
+              <div class="input-with-icon">
+                <span class="input-icon-left">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password" />
+                <button type="button" class="btn-eye-toggle" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password" aria-label="Toggle Password">
+                  <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <button type="button" class="btn-login-submit" onclick="handleLogin()">
-            <span>Masuk ke Portal</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+            <button type="submit" id="btn-login-submit" class="btn-login-submit">
+              <span>LOGIN</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
 
           <div class="login-hint">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
@@ -1182,7 +1311,7 @@
         <!-- STATUS KONEKSI AUTO-SYNC GITHUB -->
         <div class="gh-status-bar">
           <span id="gh-sync-badge" class="gh-badge warn">⚠️ Auto-Push Belum Diset</span>
-          <button class="btn btn-white" style="padding:5px 10px; font-size:0.71rem;" onclick="openGhModal()">
+          <button type="button" class="btn btn-white" style="padding:5px 10px; font-size:0.71rem;" onclick="openGhModal()">
             🔑 Setup GitHub Auto-Push
           </button>
         </div>
@@ -1207,7 +1336,7 @@
             <label class="pt-chk-label"><input type="checkbox" value="MFG" /> MFG</label>
           </div>
 
-          <button class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Simpan User & Auto-Publish</button>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addNewUser()">+ Simpan User & Auto-Publish</button>
 
           <div style="font-size:0.71rem; font-weight:700; color:var(--text-muted); margin-top:2px;">Daftar Akun Terdaftar:</div>
           <div class="user-list-mini" id="admin-user-list"></div>
@@ -1218,14 +1347,14 @@
         </div>
 
         <div class="admin-btn-row">
-          <button class="btn btn-emerald" onclick="pushConfigToGitHub(true)">☁️ Push ke GitHub Sekarang</button>
-          <button class="btn btn-white" onclick="downloadConfigJson()">⬇️ Backup config.json</button>
+          <button type="button" class="btn btn-emerald" onclick="pushConfigToGitHub(true)">☁️ Push ke GitHub Sekarang</button>
+          <button type="button" class="btn btn-white" onclick="downloadConfigJson()">⬇️ Backup config.json</button>
         </div>
       </section>
 
       <div class="section-head">
         <h2>Daftar Perusahaan</h2>
-        <button class="refresh-config-btn" onclick="syncRemoteConfig(true)">↻ Refresh</button>
+        <button type="button" class="refresh-config-btn" onclick="syncRemoteConfig(true)">↻ Refresh</button>
       </div>
 
       <div class="company-list" id="company-grid"></div>
@@ -1264,8 +1393,8 @@
       </div>
 
       <div class="sheet-btns">
-        <button class="btn btn-white" onclick="closeGhModal()">Batal</button>
-        <button class="btn btn-primary" onclick="saveGhSettings()">Simpan Konfigurasi</button>
+        <button type="button" class="btn btn-white" onclick="closeGhModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveGhSettings()">Simpan Konfigurasi</button>
       </div>
     </div>
   </div>
@@ -1273,10 +1402,10 @@
   <!-- FULLSCREEN RUNNER -->
   <div id="app-runner">
     <div class="runner-header">
-      <button class="runner-back" onclick="closeApp()">← Portal</button>
+      <button type="button" class="runner-back" onclick="closeApp()">← Portal</button>
       <div class="runner-title" id="runner-company-name">PT ...</div>
       <div class="runner-actions">
-        <button class="runner-btn-sm" onclick="reloadActiveApp()" title="Muat Ulang">↻</button>
+        <button type="button" class="runner-btn-sm" onclick="reloadActiveApp()" title="Muat Ulang">↻</button>
         <a id="runner-external-link" class="runner-btn-sm" href="#" target="_blank" rel="noopener" title="Buka di Tab Baru">↗</a>
       </div>
     </div>
@@ -1287,8 +1416,9 @@
 
   <script>
     // =========================================================================
-    // 1. KONFIGURASI DATA PERUSAHAAN & DEFAULT ADMIN "ANDRI"
+    // 1. KONFIGURASI VERSI APLIKASI, PERUSAHAAN & DEFAULT ADMIN "ANDRI"
     // =========================================================================
+    const APP_VERSION = "2026.12.002";
     const CONFIG_FILE_URL = "./config.json";
     const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V3";
     const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V3";
@@ -1345,29 +1475,100 @@
     let currentUser = null;
     let adminPanelOpen = false;
     let activeUrl = "";
-    let serverConfig = { urls: {}, users: [...DEFAULT_USERS] };
+    let serverConfig = { appVersion: APP_VERSION, urls: {}, users: [...DEFAULT_USERS] };
 
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2800);
     }
 
+    // =========================================================================
+    // DETEKSI VERSI TERBARU (MEMBANDINGKAN VERSI FILE HTML VS SERVER GITHUB)
+    // =========================================================================
+    function isNewerVersion(remoteVer, localVer) {
+      if (!remoteVer || !localVer) return false;
+      const rParts = String(remoteVer).split(".").map(Number);
+      const lParts = String(localVer).split(".").map(Number);
+      for (let i = 0; i < Math.max(rParts.length, lParts.length); i++) {
+        const r = rParts[i] || 0;
+        const l = lParts[i] || 0;
+        if (r > l) return true;
+        if (r < l) return false;
+      }
+      return false;
+    }
+
+    function showUpdateNotification(latestVer) {
+      const banner = document.getElementById("update-banner");
+      const sub = document.getElementById("update-banner-sub");
+      if (sub) sub.textContent = "IKAGROUPSO VERSION " + latestVer + " tersedia";
+      if (banner) banner.classList.add("show");
+    }
+
+    async function checkAppVersionUpdate(manual = false) {
+      let foundNew = false;
+      let newestVer = APP_VERSION;
+
+      try {
+        const cfgRes = await fetch(CONFIG_FILE_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (cfgRes.ok) {
+          const cfgData = await cfgRes.json();
+          if (cfgData.appVersion && isNewerVersion(cfgData.appVersion, newestVer)) {
+            foundNew = true;
+            newestVer = cfgData.appVersion;
+          }
+        }
+
+        if (window.location.protocol.startsWith("http")) {
+          const htmlRes = await fetch("./index.html?t=" + Date.now(), { cache: "no-store" });
+          if (htmlRes.ok) {
+            const rawHtml = await htmlRes.text();
+            const match = rawHtml.match(/const\s+APP_VERSION\s*=\s*["']([^"']+)["']/);
+            if (match && match[1] && isNewerVersion(match[1], newestVer)) {
+              foundNew = true;
+              newestVer = match[1];
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (foundNew) {
+        showUpdateNotification(newestVer);
+        if (manual) showToast("✨ Versi baru " + newestVer + " tersedia!");
+      } else if (manual) {
+        showToast("✓ Anda sudah menggunakan versi terbaru (" + APP_VERSION + ")");
+      }
+    }
+
+    function applyLatestUpdate() {
+      try {
+        if ("caches" in window) {
+          caches.keys().then(names => names.forEach(name => caches.delete(name)));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", Date.now());
+      window.location.replace(url.toString());
+    }
+
     function togglePasswordVisibility() {
       const input = document.getElementById("login-password");
       const icon = document.getElementById("eye-icon");
+      if (!input || !icon) return;
       if (input.type === "password") {
         input.type = "text";
-        icon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
       } else {
         input.type = "password";
-        icon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
       }
     }
 
     function getOverrides() {
-      try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {}; } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY)) || {}; } catch (e) { return {}; }
     }
 
     function saveOverrides(obj) {
@@ -1383,7 +1584,7 @@
     function getEffectiveUsers() {
       const ov = getOverrides();
       const list = (ov.users && Array.isArray(ov.users)) ? ov.users : (serverConfig.users || DEFAULT_USERS);
-      const hasAndri = list.some(u => u.username.toUpperCase() === "ANDRI");
+      const hasAndri = list.some(u => u.username && u.username.toUpperCase() === "ANDRI");
       if (!hasAndri) return [...DEFAULT_USERS, ...list];
       return list;
     }
@@ -1395,7 +1596,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY));
         if (saved && saved.owner && saved.repo && saved.token) return saved;
-      } catch {}
+      } catch (e) {}
 
       let autoOwner = "";
       let autoRepo = "";
@@ -1413,7 +1614,7 @@
       const cfg = getGhSettings();
       if (cfg.owner && cfg.repo && cfg.token) {
         badge.className = "gh-badge ok";
-        badge.textContent = `● Auto-Push Aktif (${cfg.owner}/${cfg.repo})`;
+        badge.textContent = "● Auto-Push Aktif (" + cfg.owner + "/" + cfg.repo + ")";
       } else {
         badge.className = "gh-badge warn";
         badge.textContent = "⚠️ Auto-Push Belum Diset";
@@ -1468,6 +1669,7 @@
 
       const payloadObj = {
         group: "IKA GROUP",
+        appVersion: APP_VERSION,
         updatedAt: nowStr,
         urls: urlsObj,
         users: usersList
@@ -1475,15 +1677,15 @@
 
       const jsonString = JSON.stringify(payloadObj, null, 2);
       const contentBase64 = btoa(unescape(encodeURIComponent(jsonString)));
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/config.json`;
+      const apiUrl = "https://api.github.com/repos/" + cfg.owner + "/" + cfg.repo + "/contents/config.json";
 
       try {
         showToast("⏳ Menyimpan otomatis ke GitHub...");
 
         let currentSha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${cfg.branch}`, {
+        const getRes = await fetch(apiUrl + "?ref=" + cfg.branch, {
           headers: {
-            "Authorization": `Bearer ${cfg.token}`,
+            "Authorization": "Bearer " + cfg.token,
             "Accept": "application/vnd.github+json"
           }
         });
@@ -1492,11 +1694,11 @@
           const fileData = await getRes.json();
           currentSha = fileData.sha;
         } else if (getRes.status !== 404) {
-          throw new Error(`HTTP ${getRes.status} saat membaca config.json`);
+          throw new Error("HTTP " + getRes.status + " saat membaca config.json");
         }
 
         const bodyData = {
-          message: `Auto-update config.json via Portal Admin (${nowStr})`,
+          message: "Auto-update config.json via Portal Admin (" + nowStr + ")",
           content: contentBase64,
           branch: cfg.branch
         };
@@ -1505,7 +1707,7 @@
         const putRes = await fetch(apiUrl, {
           method: "PUT",
           headers: {
-            "Authorization": `Bearer ${cfg.token}`,
+            "Authorization": "Bearer " + cfg.token,
             "Accept": "application/vnd.github+json",
             "Content-Type": "application/json"
           },
@@ -1514,19 +1716,17 @@
 
         if (!putRes.ok) {
           const errData = await putRes.json();
-          throw new Error(errData.message || `HTTP ${putRes.status}`);
+          throw new Error(errData.message || ("HTTP " + putRes.status));
         }
 
-        serverConfig = { urls: urlsObj, users: usersList };
+        serverConfig = { appVersion: APP_VERSION, urls: urlsObj, users: usersList };
         localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
         localStorage.removeItem(OVERRIDE_KEY);
 
         showToast("✅ Berhasil terupdate online ke GitHub!");
         return true;
       } catch (err) {
-        alert("Gagal auto-push ke GitHub: " + err.message + "
-
-Perubahan tetap tersimpan lokal di browser ini.");
+        alert("Gagal auto-push ke GitHub: " + err.message + " — Perubahan tetap tersimpan lokal di browser ini.");
         return false;
       }
     }
@@ -1539,25 +1739,32 @@ Perubahan tetap tersimpan lokal di browser ini.");
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
         if (cached) {
           serverConfig = {
+            appVersion: cached.appVersion || APP_VERSION,
             urls: cached.urls || {},
             users: cached.users || [...DEFAULT_USERS]
           };
         }
-      } catch {}
+      } catch (e) {}
 
       try {
-        const res = await fetch(`${CONFIG_FILE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(CONFIG_FILE_URL + "?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
         serverConfig = {
+          appVersion: data.appVersion || APP_VERSION,
           urls: data.urls || {},
           users: Array.isArray(data.users) && data.users.length > 0 ? data.users : [...DEFAULT_USERS]
         };
 
         localStorage.setItem(CACHE_KEY, JSON.stringify(serverConfig));
+
+        if (data.appVersion && isNewerVersion(data.appVersion, APP_VERSION)) {
+          showUpdateNotification(data.appVersion);
+        }
+
         if (manual) showToast("✓ Data terbaru diperbarui");
-      } catch {
+      } catch (e) {
         if (manual) showToast("Menggunakan data tersimpan lokal");
       }
 
@@ -1573,8 +1780,12 @@ Perubahan tetap tersimpan lokal di browser ini.");
     // 4. SISTEM LOGIN & OTORISASI AKSES PERUSAHAAN
     // =========================================================================
     function handleLogin() {
-      const uname = document.getElementById("login-username").value.trim().toUpperCase();
-      const pass = document.getElementById("login-password").value.trim();
+      const unameEl = document.getElementById("login-username");
+      const passEl = document.getElementById("login-password");
+      if (!unameEl || !passEl) return;
+
+      const uname = unameEl.value.trim().toUpperCase();
+      const pass = passEl.value.trim();
 
       if (!uname || !pass) {
         showToast("Isi username dan password!");
@@ -1582,7 +1793,10 @@ Perubahan tetap tersimpan lokal di browser ini.");
       }
 
       const users = getEffectiveUsers();
-      const matched = users.find(u => u.username.toUpperCase() === uname && u.password === pass);
+      const matched = users.find(u =>
+        String(u.username || "").trim().toUpperCase() === uname &&
+        String(u.password || "").trim() === pass
+      );
 
       if (!matched) {
         showToast("Username atau password salah!");
@@ -1590,9 +1804,11 @@ Perubahan tetap tersimpan lokal di browser ini.");
       }
 
       currentUser = matched;
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched));
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched));
+      } catch (e) {}
       applyLoggedInUI();
-      showToast(`Selamat datang, ${matched.username}`);
+      showToast("Selamat datang, " + matched.username);
     }
 
     function applyLoggedInUI() {
@@ -1679,7 +1895,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
 
       const pushed = await pushConfigToGitHub(false);
       if (!pushed) {
-        showToast(`✓ User ${uname} disimpan lokal (Set Auto-Push untuk online)`);
+        showToast("✓ User " + uname + " disimpan lokal (Set Auto-Push untuk online)");
       }
     }
 
@@ -1688,7 +1904,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
         showToast("Admin utama ANDRI tidak dapat dihapus!");
         return;
       }
-      if (!confirm(`Hapus akses user ${username}?`)) return;
+      if (!confirm("Hapus akses user " + username + "?")) return;
       const users = getEffectiveUsers().filter(u => u.username.toUpperCase() !== username.toUpperCase());
       const ov = getOverrides();
       ov.users = users;
@@ -1697,7 +1913,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
 
       const pushed = await pushConfigToGitHub(false);
       if (!pushed) {
-        showToast(`User ${username} dihapus lokal`);
+        showToast("User " + username + " dihapus lokal");
       }
     }
 
@@ -1714,7 +1930,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
               <strong>${escapeHtml(u.username)}</strong> ${isMainAdmin ? '<span style="color:#d97706; font-size:0.66rem;">(ADMIN)</span>' : ''}
               <div class="user-row-meta">Akses: ${u.access.join(", ")} &bull; Pass: ${escapeHtml(u.password)}</div>
             </div>
-            ${!isMainAdmin ? `<button class="btn btn-danger-xs" onclick="deleteUser('${escapeHtml(u.username)}')">Hapus</button>` : ''}
+            ${!isMainAdmin ? `<button type="button" class="btn btn-danger-xs" onclick="deleteUser('${escapeHtml(u.username)}')">Hapus</button>` : ''}
           </div>
         `;
       }).join("");
@@ -1733,7 +1949,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
       );
 
       if (allowedCompanies.length === 0) {
-        grid.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Akun Anda belum memiliki akses ke perusahaan mana pun. Hubungi Admin ANDRI.</div>`;
+        grid.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Akun Anda belum memiliki akses ke perusahaan mana pun. Hubungi Admin ANDRI.</div>';
         return;
       }
 
@@ -1753,8 +1969,8 @@ Perubahan tetap tersimpan lokal di browser ini.");
                 <div class="pt-name">${pt.name}</div>
                 <div class="pt-meta">${pt.subtitle}</div>
                 ${isReady
-                  ? `<span class="status-tag tag-ready">● Ketuk untuk Mulai SO</span>`
-                  : `<span class="status-tag tag-process">⏳ Aplikasi dalam proses</span>`
+                  ? '<span class="status-tag tag-ready">● Ketuk untuk Mulai SO</span>'
+                  : '<span class="status-tag tag-process">⏳ Aplikasi dalam proses</span>'
                 }
               </div>
 
@@ -1771,7 +1987,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
                 <input type="url" id="url-input-${pt.id}" class="url-input"
                   placeholder="https://username.github.io/so-${pt.id.toLowerCase()}/"
                   value="${escapeHtml(url)}" />
-                <button class="btn btn-primary" onclick="updateCompanyUrl('${pt.id}')">Set</button>
+                <button type="button" class="btn btn-primary" onclick="updateCompanyUrl('${pt.id}')">Set</button>
               </div>
             </div>
           </div>
@@ -1780,7 +1996,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
     }
 
     async function updateCompanyUrl(companyId) {
-      const input = document.getElementById(`url-input-${companyId}`);
+      const input = document.getElementById("url-input-" + companyId);
       const val = input.value.trim();
 
       if (val && !val.startsWith("http://") && !val.startsWith("https://")) {
@@ -1799,7 +2015,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
 
       const pushed = await pushConfigToGitHub(false);
       if (!pushed) {
-        showToast(`✓ Link ${companyId} disimpan lokal`);
+        showToast("✓ Link " + companyId + " disimpan lokal");
       }
     }
 
@@ -1813,6 +2029,7 @@ Perubahan tetap tersimpan lokal di browser ini.");
 
       const configPayload = {
         group: "IKA GROUP",
+        appVersion: APP_VERSION,
         updatedAt: nowStr,
         urls: urlsObj,
         users: usersList
@@ -1862,8 +2079,8 @@ Perubahan tetap tersimpan lokal di browser ini.");
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    (async function init() {
-      await syncRemoteConfig(false);
+    // Pastikan listener DOM siap dan sesi dipulihkan dengan aman
+    document.addEventListener("DOMContentLoaded", async function () {
       try {
         const savedSession = JSON.parse(sessionStorage.getItem(SESSION_KEY));
         if (savedSession && savedSession.username) {
@@ -1873,8 +2090,12 @@ Perubahan tetap tersimpan lokal di browser ini.");
             applyLoggedInUI();
           }
         }
-      } catch {}
-    })();
+      } catch (e) {}
+
+      await syncRemoteConfig(false);
+      await checkAppVersionUpdate(false);
+      setInterval(() => checkAppVersionUpdate(false), 120000);
+    });
   </script>
 </body>
 </html>
