@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IKA SO" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230b1120'/%3E%3Cpath d='M96 34L150 64V128L96 158L42 128V64L96 34Z' fill='%232563eb' stroke='%237dd3fc' stroke-width='6'/%3E%3Cpath d='M42 64L96 94L150 64M96 94V158' stroke='%23bae6fd' stroke-width='5'/%3E%3C/svg%3E" />
   <title>IKA GROUP — Stock Opname Portal</title>
   <style>
     :root {
@@ -54,9 +58,6 @@
       box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
     }
 
-    /* =========================================================================
-       SHARED ANIMATIONS & AMBIENT DECORATIONS (PORTAL & LOGIN)
-       ========================================================================= */
     .orb {
       position: absolute;
       border-radius: 50%;
@@ -128,9 +129,6 @@
       100% { transform: scale(1.45); opacity: 0; }
     }
 
-    /* =========================================================================
-       UPDATE BANNER NOTIFICATION (VERSI TERBARU TERSEDIA)
-       ========================================================================= */
     .update-banner {
       display: none;
       position: fixed;
@@ -158,54 +156,21 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    .update-banner-info {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
+    .update-banner-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .update-icon-pulse {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18); color: #38bdf8;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .update-banner-text strong {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #f0f9ff;
-    }
-    .update-banner-text span {
-      display: block;
-      font-size: 0.68rem;
-      color: #bae6fd;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .update-banner-text strong { display: block; font-size: 0.78rem; font-weight: 800; color: #f0f9ff; }
+    .update-banner-text span { display: block; font-size: 0.68rem; color: #bae6fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn-update-now {
-      background: #10b981;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      background: #10b981; color: #fff; border: none; border-radius: 10px;
+      padding: 7px 11px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
     .btn-update-now:active { transform: scale(0.95); }
 
-    /* =========================================================================
-       FLOATING VERSION WATERMARK (POJOK KANAN BAWAH)
-       ========================================================================= */
     .version-corner-note {
       position: fixed;
       right: 12px;
@@ -226,14 +191,8 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       transition: all 0.2s ease;
     }
-    .version-corner-note:hover {
-      color: var(--navy-900);
-      background: #ffffff;
-    }
+    .version-corner-note:hover { color: var(--navy-900); background: #ffffff; }
 
-    /* =========================================================================
-       1. LOGIN SCREEN — MOBILE APP HERO + FLOATING CARD
-       ========================================================================= */
     #login-screen {
       position: fixed;
       inset: 0;
@@ -269,198 +228,106 @@
     }
 
     .login-status-pill {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: #e0f2fe;
-      margin-bottom: 16px;
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 14px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.7px;
+      color: #e0f2fe; margin-bottom: 16px;
     }
 
     .login-scene-box {
-      position: relative;
-      z-index: 2;
-      width: 176px;
-      height: 146px;
-      margin: 0 auto 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; z-index: 2;
+      width: 176px; height: 146px; margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px; backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 14px 28px rgba(11, 17, 32, 0.4);
     }
 
     .login-hero-titles { position: relative; z-index: 2; }
     .login-hero-titles .brand-eyebrow { margin-bottom: 6px; }
     .login-hero-titles h1 {
-      font-size: 1.68rem;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      line-height: 1.15;
+      font-size: 1.68rem; font-weight: 900; letter-spacing: -0.4px; line-height: 1.15;
       background: linear-gradient(to right, #ffffff, #bae6fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 5px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px;
     }
     .login-hero-titles p { font-size: 0.8rem; color: #cbd5e1; }
 
     .login-form-wrap {
-      padding: 0 18px 36px;
-      margin-top: -36px;
-      position: relative;
-      z-index: 5;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+      padding: 0 18px 36px; margin-top: -36px;
+      position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column;
     }
 
     .login-card {
-      background: var(--surface);
-      border-radius: 26px;
-      padding: 24px 22px 22px;
+      background: var(--surface); border-radius: 26px; padding: 24px 22px 22px;
       border: 1px solid rgba(226, 232, 240, 0.95);
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
       animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .login-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;
     }
     .login-card-header span { font-size: 0.84rem; font-weight: 800; color: var(--navy-900); }
 
     .secure-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--emerald-600);
-      background: var(--emerald-bg);
-      padding: 3px 9px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.68rem; font-weight: 700; color: var(--emerald-600);
+      background: var(--emerald-bg); padding: 3px 9px; border-radius: 999px;
     }
 
     .form-group { margin-bottom: 15px; }
     .form-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      padding-left: 2px;
+      display: block; font-size: 0.74rem; font-weight: 700;
+      color: var(--text-main); margin-bottom: 6px; padding-left: 2px;
     }
 
     .input-with-icon { position: relative; display: flex; align-items: center; }
     .input-icon-left {
-      position: absolute;
-      left: 14px;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      pointer-events: none;
-      transition: color 0.2s;
+      position: absolute; left: 14px; color: #94a3b8;
+      display: flex; align-items: center; pointer-events: none; transition: color 0.2s;
     }
 
     .form-control {
-      width: 100%;
-      padding: 13px 42px 13px 42px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background: #f8fafc;
-      outline: none;
-      transition: all 0.2s ease;
+      width: 100%; padding: 13px 42px 13px 42px;
+      border: 1.5px solid var(--border); border-radius: 14px;
+      font-size: 0.9rem; font-weight: 600; color: var(--text-main);
+      background: #f8fafc; outline: none; transition: all 0.2s ease;
     }
     .form-control:focus {
-      border-color: var(--blue-600);
-      background: #ffffff;
+      border-color: var(--blue-600); background: #ffffff;
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
     }
     .input-with-icon:focus-within .input-icon-left { color: var(--blue-600); }
 
     .btn-eye-toggle {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: #94a3b8;
-      cursor: pointer;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
+      position: absolute; right: 12px; background: none; border: none;
+      color: #94a3b8; cursor: pointer; padding: 4px;
+      display: flex; align-items: center; justify-content: center; border-radius: 8px;
     }
     .btn-eye-toggle:hover { color: var(--navy-900); background: #f1f5f9; }
 
     .btn-login-submit {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 15px;
+      width: 100%; padding: 14px; border: none; border-radius: 15px;
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #fff;
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
-      margin-top: 6px;
+      color: #fff; font-size: 0.94rem; font-weight: 800; letter-spacing: 0.4px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32); margin-top: 6px;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .btn-login-submit:hover {
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.4);
-    }
+    .btn-login-submit:hover { box-shadow: 0 12px 26px rgba(37, 99, 235, 0.4); }
     .btn-login-submit:active { transform: scale(0.98); }
 
     .login-hint {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 10px 12px;
-      border-radius: 12px;
-      line-height: 1.4;
+      margin-top: 16px; display: flex; align-items: center; gap: 9px;
+      font-size: 0.72rem; color: var(--text-muted); background: #f8fafc;
+      border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px; line-height: 1.4;
     }
 
-    .login-footer-copy {
-      text-align: center;
-      margin-top: auto;
-      padding-top: 18px;
-      font-size: 0.72rem;
-      color: #94a3b8;
-    }
+    .login-footer-copy { text-align: center; margin-top: auto; padding-top: 18px; font-size: 0.72rem; color: #94a3b8; }
 
-    /* =========================================================================
-       2. PORTAL HERO HEADER
-       ========================================================================= */
     .hero-header {
       position: relative;
       background: linear-gradient(155deg, #0b1120 0%, #172554 55%, #1e3a8a 100%);
@@ -473,134 +340,84 @@
     }
 
     .top-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 8px;
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; gap: 8px;
     }
 
     .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #e0f2fe;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 6px 12px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; color: #e0f2fe;
     }
 
     .top-actions { display: flex; align-items: center; gap: 6px; }
 
     .btn-header-pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s ease;
     }
     .btn-header-pill:active { transform: scale(0.94); }
-    .btn-header-pill.admin-active {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border-color: #fbbf24;
-    }
-    .btn-logout {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(248, 113, 113, 0.4);
-      color: #fecaca;
-    }
+    .btn-header-pill.admin-active { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; }
+    .btn-logout { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
 
-    .hero-showcase {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
+    .hero-showcase { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .hero-text { flex: 1; min-width: 0; }
 
     .brand-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 7px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 9px; border-radius: 6px; margin-bottom: 7px;
     }
 
     .hero-text h1 {
-      font-size: 1.46rem;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      line-height: 1.15;
-      margin-bottom: 6px;
+      font-size: 1.46rem; font-weight: 800; letter-spacing: -0.4px; line-height: 1.15; margin-bottom: 6px;
       background: linear-gradient(to right, #ffffff, #bae6fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
     .hero-text p { font-size: 0.77rem; color: #cbd5e1; line-height: 1.45; }
 
     .warehouse-scene-wrap {
-      position: relative;
-      width: 162px;
-      height: 146px;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      backdrop-filter: blur(8px);
-      display: flex;
+      position: relative; width: 162px; height: 146px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px; backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 12px 24px rgba(11,17,32,0.35); overflow: hidden;
+    }
+
+    .app-body { padding: 18px 16px 42px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .install-app-card {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-radius: 18px;
+      padding: 12px 14px;
       align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 12px 24px rgba(11,17,32,0.35);
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
     }
-
-    /* MAIN BODY */
-    .app-body {
-      padding: 18px 16px 42px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .install-app-card.show { display: flex; }
+    .install-app-text strong { display: block; font-size: 0.8rem; font-weight: 800; color: var(--navy-900); }
+    .install-app-text span { display: block; font-size: 0.7rem; color: #1e40af; }
+    .btn-install-pwa {
+      background: var(--blue-600); color: #fff; border: none; border-radius: 11px;
+      padding: 8px 13px; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
+    .btn-install-pwa:active { transform: scale(0.96); }
 
-    /* ADMIN PANEL */
     .admin-panel {
       display: none;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #fcd34d;
-      border-radius: 20px;
-      padding: 15px 16px;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
-      animation: popIn 0.25s ease;
+      border: 1px solid #fcd34d; border-radius: 20px; padding: 15px 16px;
+      flex-direction: column; gap: 12px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12); animation: popIn 0.25s ease;
     }
     body.admin-mode .admin-panel { display: flex; }
 
@@ -609,145 +426,59 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .admin-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #92400e;
-    }
+    .admin-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 800; color: #92400e; }
     .admin-desc { font-size: 0.73rem; color: #b45309; line-height: 1.4; }
 
     .gh-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-size: 0.73rem;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78); border: 1px solid #fde68a;
+      border-radius: 12px; padding: 8px 11px; font-size: 0.73rem; gap: 8px;
     }
 
-    .gh-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 800;
-    }
+    .gh-badge { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
     .gh-badge.ok { color: var(--emerald-600); }
     .gh-badge.warn { color: #b45309; }
 
-    /* USER MANAGEMENT BOX */
     .user-mgmt-box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #fde68a;
-      border-radius: 15px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: rgba(255, 255, 255, 0.9); border: 1px solid #fde68a;
+      border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
-    .user-mgmt-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--navy-900);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .user-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
+    .user-mgmt-title { font-size: 0.78rem; font-weight: 800; color: var(--navy-900); display: flex; justify-content: space-between; align-items: center; }
+    .user-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .mini-input {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.76rem;
-      background: #fff;
-      outline: none;
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+      border-radius: 9px; font-size: 0.76rem; background: #fff; outline: none;
     }
     .mini-input:focus { border-color: var(--blue-600); }
 
     .pt-checkbox-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .pt-chk-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      background: #f1f5f9;
-      padding: 4px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-      user-select: none;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.71rem; font-weight: 700;
+      background: #f1f5f9; padding: 4px 8px; border-radius: 7px; cursor: pointer; user-select: none;
     }
     .pt-chk-label input { accent-color: var(--blue-600); }
 
-    .user-list-mini {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 190px;
-      overflow-y: auto;
-    }
+    .user-list-mini { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
     .user-row-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 0.74rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-size: 0.74rem;
     }
     .user-row-meta { font-size: 0.67rem; color: var(--text-muted); margin-top: 1px; }
 
-    .admin-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .admin-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2px 4px 0;
-    }
-    .section-head h2 {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 0; }
+    .section-head h2 { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
     .refresh-config-btn {
-      background: none;
-      border: none;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--blue-600);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      background: none; border: none; font-size: 0.74rem; font-weight: 700;
+      color: var(--blue-600); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
 
-    /* COMPANY CARDS */
     .company-list { display: flex; flex-direction: column; gap: 12px; }
 
     .pt-card {
-      background: var(--surface);
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      overflow: hidden;
+      background: var(--surface); border-radius: 22px; border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); overflow: hidden;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
       animation: cardSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
@@ -762,45 +493,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .pt-card:not(.disabled):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.11);
-      border-color: #bfdbfe;
-    }
-
-    .pt-tap-zone {
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      user-select: none;
-    }
+    .pt-card:not(.disabled):hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.11); border-color: #bfdbfe; }
+    .pt-tap-zone { padding: 15px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; }
     .pt-tap-zone:active { background: #f8fafc; transform: scale(0.985); }
     .pt-card.disabled .pt-tap-zone { opacity: 0.76; }
 
     .pt-art {
-      width: 56px;
-      height: 56px;
-      border-radius: 17px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
+      width: 56px; height: 56px; border-radius: 17px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; flex-shrink: 0; color: #fff; position: relative; overflow: hidden;
     }
     .pt-art::after {
-      content: "";
-      position: absolute;
-      top: -12px;
-      right: -12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
+      content: ""; position: absolute; top: -12px; right: -12px;
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.16);
     }
 
     .art-IKA { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.26); }
@@ -815,65 +519,29 @@
     .pt-name { font-size: 0.94rem; font-weight: 800; color: var(--text-main); line-height: 1.25; margin-bottom: 3px; }
     .pt-meta { font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
 
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+    .status-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.69rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
     .tag-ready { background: var(--emerald-bg); color: var(--emerald-600); }
     .tag-process { background: var(--amber-bg); color: var(--amber-600); }
 
     .pt-action-arrow {
-      width: 35px;
-      height: 35px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      color: var(--navy-900);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
+      width: 35px; height: 35px; border-radius: 12px; background: #f1f5f9; color: var(--navy-900);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s ease;
     }
     .pt-card:not(.disabled):hover .pt-action-arrow { background: var(--blue-600); color: #fff; transform: translateX(2px); }
 
-    /* ADMIN URL EDITOR (TERSEMBUNYI SECARA DEFAULT, HANYA MUNCUL JIKA ADMIN AKTIF) */
     .pt-admin-bar {
-      display: none;
-      background: #f8fafc;
-      border-top: 1px dashed #cbd5e1;
-      padding: 12px 14px;
-      flex-direction: column;
-      gap: 8px;
+      display: none; background: #f8fafc; border-top: 1px dashed #cbd5e1;
+      padding: 12px 14px; flex-direction: column; gap: 8px;
     }
     body.admin-mode .pt-admin-bar { display: flex; }
 
     .url-input-group { display: flex; gap: 6px; width: 100%; }
-    .url-input {
-      flex: 1;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      outline: none;
-    }
+    .url-input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.76rem; outline: none; }
     .url-input:focus { border-color: var(--blue-600); }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      border: none; border-radius: 10px; padding: 8px 12px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--blue-600); color: #fff; }
@@ -881,132 +549,52 @@
     .btn-white { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
     .btn-danger-xs { background: #fee2e2; color: var(--danger); padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; }
 
-    /* MODAL GITHUB SETTINGS (WAJIB HIDDEN SECARA DEFAULT) */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.65);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 10000;
+      position: fixed; inset: 0; background: rgba(11, 17, 32, 0.65); backdrop-filter: blur(3px);
+      display: none; align-items: flex-end; justify-content: center; z-index: 10000;
     }
     .modal-backdrop.show { display: flex; }
 
     .bottom-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 18px 22px calc(26px + env(safe-area-inset-bottom));
-      box-shadow: 0 -12px 35px rgba(0,0,0,0.22);
+      background: #fff; width: 100%; max-width: 480px; border-top-left-radius: 26px; border-top-right-radius: 26px;
+      padding: 18px 22px calc(26px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 35px rgba(0,0,0,0.22);
       animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes sheetRise {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
+    @keyframes sheetRise { from { transform: translateY(100%); } to { transform: translateY(0); } }
     .sheet-bar { width: 42px; height: 4px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
     .bottom-sheet h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
     .bottom-sheet p { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4; }
     .sheet-field { margin-bottom: 10px; }
     .sheet-field label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
-    .sheet-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      font-size: 0.82rem;
-      outline: none;
-    }
+    .sheet-input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px; font-size: 0.82rem; outline: none; }
     .sheet-input:focus { border-color: var(--blue-600); }
     .sheet-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; margin-top: 14px; }
     .sheet-btns .btn { padding: 11px; font-size: 0.84rem; border-radius: 13px; }
 
-    /* FULLSCREEN RUNNER (WAJIB HIDDEN SECARA DEFAULT) */
     #app-runner {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      z-index: 9999;
-      display: none;
-      flex-direction: column;
+      position: fixed; inset: 0; background: #fff; z-index: 9999; display: none; flex-direction: column;
       animation: runnerSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #app-runner.open { display: flex; }
-
-    @keyframes runnerSlideIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes runnerSlideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
     .runner-header {
-      background: var(--navy-950);
-      color: #fff;
-      height: calc(50px + env(safe-area-inset-top));
-      padding: env(safe-area-inset-top) 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: var(--navy-950); color: #fff; height: calc(50px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 12px 0; display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 12px rgba(0,0,0,0.22);
     }
-
-    .runner-back {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .runner-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 52%;
-      text-align: center;
-    }
-
+    .runner-back { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .runner-title { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52%; text-align: center; }
     .runner-actions { display: flex; gap: 6px; }
-    .runner-btn-sm {
-      background: transparent;
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
+    .runner-btn-sm { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 6px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; text-decoration: none; }
     #app-frame { flex: 1; width: 100%; border: none; background: #fff; }
 
-    /* TOAST NOTIFICATION (WAJIB HIDDEN SAAT TIDAK AKTIF) */
     .toast {
-      position: fixed;
-      bottom: 34px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--navy-950);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
-      z-index: 10002;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap;
+      position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--navy-950); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      z-index: 10002; opacity: 0; pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); white-space: nowrap;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
@@ -1015,9 +603,6 @@
 </head>
 <body>
 
-  <!-- =========================================================================
-       BANNER NOTIFIKASI PEMBARUAN VERSI TERBARU
-       ========================================================================= -->
   <div id="update-banner" class="update-banner" role="alert">
     <div class="update-banner-info">
       <div class="update-icon-pulse">
@@ -1034,16 +619,10 @@
     <button type="button" class="btn-update-now" onclick="applyLatestUpdate()">Muat Ulang</button>
   </div>
 
-  <!-- =========================================================================
-       NOTES VERSION POJOK KANAN BAWAH
-       ========================================================================= -->
   <div class="version-corner-note" id="version-corner-note" onclick="checkAppVersionUpdate(true)" title="Ketuk untuk memeriksa pembaruan versi">
-    IKAGROUPSO VERSION 2026.12.003
+    IKAGROUPSO VERSION 2026.12.004
   </div>
 
-  <!-- =========================================================================
-       1. HALAMAN LOGIN PROFESIONAL DENGAN ANIMASI GUDANG
-       ========================================================================= -->
   <div id="login-screen">
     <div class="login-shell">
       <div class="login-hero">
@@ -1201,9 +780,6 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       2. PORTAL UTAMA STOCK OPNAME
-       ========================================================================= -->
   <div class="app-shell">
     <header class="hero-header">
       <div class="hero-grid-bg"></div>
@@ -1301,16 +877,23 @@
       </div>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <main class="app-body">
 
-      <!-- PANEL ADMINISTRATOR (AUTO-SYNC GITHUB API) -->
+      <section id="install-app-card" class="install-app-card">
+        <div class="install-app-text">
+          <strong>Instal IKA SO ke Layar HP</strong>
+          <span id="install-helper-desc">Akses cepat layaknya aplikasi native</span>
+        </div>
+        <button type="button" id="btn-install-pwa" class="btn-install-pwa" onclick="triggerInstallApp()">
+          📲 Instal App
+        </button>
+      </section>
+
       <section class="admin-panel">
         <div class="admin-head">
           <span>⚙️ Panel Administrator (ANDRI)</span>
         </div>
 
-        <!-- STATUS KONEKSI AUTO-SYNC GITHUB -->
         <div class="gh-status-bar">
           <span id="gh-sync-badge" class="gh-badge warn">⚠️ Auto-Push Belum Diset</span>
           <button type="button" class="btn btn-white" style="padding:5px 10px; font-size:0.71rem;" onclick="openGhModal()">
@@ -1318,7 +901,6 @@
           </button>
         </div>
 
-        <!-- MANAJEMEN USER & HAK AKSES PT -->
         <div class="user-mgmt-box">
           <div class="user-mgmt-title">
             <span>👤 Tambah User & Hak Akses PT</span>
@@ -1367,7 +949,6 @@
     </footer>
   </div>
 
-  <!-- MODAL SETUP GITHUB AUTO-PUSH (KHUSUS ADMIN ANDRI) -->
   <div class="modal-backdrop" id="gh-modal" onclick="if(event.target===this) closeGhModal()">
     <div class="bottom-sheet">
       <div class="sheet-bar"></div>
@@ -1401,7 +982,6 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN RUNNER -->
   <div id="app-runner">
     <div class="runner-header">
       <button type="button" class="runner-back" onclick="closeApp()">← Portal</button>
@@ -1417,14 +997,11 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI VERSI APLIKASI, PERUSAHAAN & DEFAULT ADMIN "ANDRI"
-    // =========================================================================
-    const APP_VERSION = "2026.12.003";
+    const APP_VERSION = "2026.12.004";
     const CONFIG_FILE_URL = "./config.json";
-    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V3";
-    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V3";
-    const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V3";
+    const CACHE_KEY = "IKA_GROUP_CONFIG_CACHE_V4";
+    const OVERRIDE_KEY = "IKA_GROUP_ADMIN_OVERRIDE_V4";
+    const SESSION_KEY = "IKA_GROUP_ACTIVE_SESSION_V4";
     const GH_SETTINGS_KEY = "IKA_GROUP_GH_AUTO_SYNC_V1";
 
     const DEFAULT_USERS = [
@@ -1478,6 +1055,7 @@
     let adminPanelOpen = false;
     let activeUrl = "";
     let serverConfig = { appVersion: APP_VERSION, urls: {}, users: [...DEFAULT_USERS] };
+    let deferredInstallPrompt = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1487,9 +1065,61 @@
       setTimeout(() => el.classList.remove("show"), 2800);
     }
 
-    // =========================================================================
-    // DETEKSI VERSI TERBARU (MEMBANDINGKAN VERSI FILE HTML VS SERVER GITHUB)
-    // =========================================================================
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallCardVisibility() {
+      const card = document.getElementById("install-app-card");
+      const desc = document.getElementById("install-helper-desc");
+      if (!card) return;
+
+      if (isStandaloneMode()) {
+        card.classList.remove("show");
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (deferredInstallPrompt) {
+        desc.textContent = "Ketuk Instal App untuk menambahkan ke layar HP";
+        card.classList.add("show");
+      } else if (isIos) {
+        desc.textContent = "Di Safari: ketuk Share (□↑) lalu 'Add to Home Screen'";
+        card.classList.add("show");
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallCardVisibility();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updateInstallCardVisibility();
+      showToast("✅ IKA SO berhasil diinstal ke HP");
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          deferredInstallPrompt = null;
+          updateInstallCardVisibility();
+        }
+      } else {
+        alert("Untuk menginstal ke layar HP:\n• Android (Chrome): buka menu titik tiga (⋮) > 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\n• iPhone (Safari): ketuk ikon Share > 'Add to Home Screen'.");
+      }
+    }
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     function isNewerVersion(remoteVer, localVer) {
       if (!remoteVer || !localVer) return false;
       const rParts = String(remoteVer).split(".").map(Number);
@@ -1591,9 +1221,6 @@
       return list;
     }
 
-    // =========================================================================
-    // 2. GITHUB AUTO-PUSH SETTINGS & API COMMIT ENGINE
-    // =========================================================================
     function getGhSettings() {
       try {
         const saved = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY));
@@ -1733,9 +1360,6 @@
       }
     }
 
-    // =========================================================================
-    // 3. SINKRONISASI ./config.json SAAT APLIKASI DIBUKA
-    // =========================================================================
     async function syncRemoteConfig(manual = false) {
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
@@ -1778,9 +1402,6 @@
       }
     }
 
-    // =========================================================================
-    // 4. SISTEM LOGIN & OTORISASI AKSES PERUSAHAAN
-    // =========================================================================
     function handleLogin() {
       const unameEl = document.getElementById("login-username");
       const passEl = document.getElementById("login-password");
@@ -1806,9 +1427,7 @@
       }
 
       currentUser = matched;
-      try {
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched));
-      } catch (e) {}
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(matched)); } catch (e) {}
       applyLoggedInUI();
       showToast("Selamat datang, " + matched.username);
     }
@@ -1827,6 +1446,7 @@
         document.body.classList.remove("admin-mode");
       }
 
+      updateInstallCardVisibility();
       renderPortal();
       renderUserList();
     }
@@ -1851,9 +1471,6 @@
       btn.textContent = adminPanelOpen ? "✕ Tutup Admin" : "⚙️ Kelola";
     }
 
-    // =========================================================================
-    // 5. MANAJEMEN USER BARU OLEH ADMIN ANDRI (OTOMATIS PUSH KE GITHUB)
-    // =========================================================================
     async function addNewUser() {
       const uname = document.getElementById("new-user-name").value.trim().toUpperCase();
       const pass = document.getElementById("new-user-pass").value.trim();
@@ -1938,9 +1555,6 @@
       }).join("");
     }
 
-    // =========================================================================
-    // 6. RENDER DAFTAR PERUSAHAAN SESUAI HAK AKSES USER
-    // =========================================================================
     function renderPortal() {
       if (!currentUser) return;
       const grid = document.getElementById("company-grid");
@@ -1983,7 +1597,6 @@
               </div>
             </div>
 
-            <!-- EDITOR URL KHUSUS ADMIN -->
             <div class="pt-admin-bar">
               <div class="url-input-group">
                 <input type="url" id="url-input-${pt.id}" class="url-input"
@@ -2081,8 +1694,8 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Pastikan listener DOM siap dan sesi dipulihkan dengan aman
     document.addEventListener("DOMContentLoaded", async function () {
+      updateInstallCardVisibility();
       try {
         const savedSession = JSON.parse(sessionStorage.getItem(SESSION_KEY));
         if (savedSession && savedSession.username) {
