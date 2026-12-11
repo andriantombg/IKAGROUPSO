@@ -1,13 +1,13 @@
 {
   "group": "IKA GROUP",
-  "appVersion": "2026.12.003",
-  "updatedAt": "04 Des 2026, 10.51",
+  "appVersion": "2026.12.007",
+  "updatedAt": "11 Des 2026, 13.11",
   "urls": {
     "IKA": "https://andriantombg.github.io/IKASOMOBILE/",
     "ICM": "https://andriantombg.github.io/ICMSOMOBILE/",
     "MBG": "https://andriantombg.github.io/MBGSOMOBILE/",
     "NII": "",
-    "MFG": ""
+    "MFG": "https://andriantombg.github.io/MFGSOMOBILE/"
   },
   "users": [
     {
