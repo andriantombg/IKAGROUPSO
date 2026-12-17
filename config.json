@@ -1,7 +1,7 @@
 {
   "group": "IKA GROUP",
   "appVersion": "2026.12.007",
-  "updatedAt": "17 Des 2026, 09.32",
+  "updatedAt": "17 Des 2026, 09.34",
   "urls": {
     "IKA": "https://andriantombg.github.io/IKASOMOBILE/",
     "ICM": "https://andriantombg.github.io/ICMSOMOBILE/",
@@ -93,6 +93,7 @@
       "password": "123",
       "role": "staff",
       "access": [
+        "IKA",
         "MBG"
       ]
     },
@@ -101,6 +102,7 @@
       "password": "123",
       "role": "staff",
       "access": [
+        "ICM",
         "MBG"
       ]
     },
@@ -150,6 +152,23 @@
       "role": "staff",
       "access": [
         "MBG"
+      ]
+    },
+    {
+      "username": "RIRI",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "IKA",
+        "IKAR"
+      ]
+    },
+    {
+      "username": "THERESA",
+      "password": "123",
+      "role": "staff",
+      "access": [
+        "ICM"
       ]
     }
   ]
